@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNCUYO · FCEN — Ingreso 2027 · Cronograma Mensual</title>
+  <style>
+    /* =========================================================================
+       VARIABLES DE DISEÑO INSTITUCIONAL (PALETA ROJOS FCEN · #FF0038)
+       ========================================================================= */
+    :root {
+      --rojo-principal: #FF0038;
+      --rojo-medio: #C4002B;
+      --rojo-oscuro: #B80028;
+      --rojo-profundo: #85001D;
+      --rojo-suave: #FFF0F4;
+      --rojo-hover: #FFE1E8;
+      --rojo-panel: #FFF7F9;
+
+      /* Neutros limpios */
+      --fondo: #F7F8FA;
+      --tarjeta: #FFFFFF;
+      --texto: #1E232C;
+      --texto-sec: #5C6573;
+      --borde: #E4E7EC;
+      --borde-suave: #EEF1F5;
+
+      /* Código de colores pedagógico */
+      --clase-bg: #F1F5F9;
+      --clase-borde: #94A3B8;
+      --clase-texto: #334155;
+
+      --virtual-bg: #ECFEFF;
+      --virtual-borde: #0891B2;
+      --virtual-texto: #0F766E;
+
+      --entrega-bg: #FEF3C7;
+      --entrega-borde: #D97706;
+      --entrega-texto: #B45309;
+
+      --examen-bg: #FFF0F4;
+      --examen-borde: #FF0038;
+      --examen-texto: #85001D;
+
+      --feriado-bg: #F3F4F6;
+      --feriado-borde: #CBD5E1;
+      --feriado-texto: #64748B;
+
+      /* Acentos para filtros de Sede y Módulo */
+      --sede-activo-bg: #1E232C;
+      --sede-activo-texto: #FFFFFF;
+      --modulo-activo-bg: #85001D;
+      --modulo-activo-texto: #FFFFFF;
+
+      --radio-lg: 12px;
+      --radio-md: 8px;
+      --radio-sm: 6px;
+      --sombra: 0 2px 10px rgba(30, 35, 44, 0.06);
+      --sombra-modal: 0 18px 40px rgba(30, 35, 44, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      line-height: 1.4;
+      padding: 12px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .contenedor {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* =========================================================================
+       ENCABEZADO COMPACTO (OPTIMIZADO PARA IFRAME DE MOODLE)
+       ========================================================================= */
+    .encabezado {
+      background: linear-gradient(125deg, var(--rojo-profundo) 0%, var(--rojo-medio) 52%, var(--rojo-principal) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radio-lg);
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(133, 0, 29, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .encabezado-izq {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .encabezado-institucion {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .encabezado-titulo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .encabezado-subtitulo {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .encabezado-der {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .encabezado-lema {
+      font-size: 0.74rem;
+      font-style: italic;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      white-space: nowrap;
+    }
+
+    .btn-ayuda {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-ayuda:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* =========================================================================
+       BARRA DE NAVEGACIÓN FIJA (MESES + VISTA)
+       ========================================================================= */
+    .barra-nav {
+      position: sticky;
+      top: 6px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-lg);
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-meses {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn-flecha {
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      color: var(--texto);
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radio-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .btn-flecha:hover:not(:disabled) {
+      background: var(--rojo-suave);
+      border-color: var(--rojo-principal);
+      color: var(--rojo-oscuro);
+    }
+
+    .btn-flecha:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .pestanas {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mes {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--texto-sec);
+      padding: 6px 12px;
+      border-radius: var(--radio-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-mes:hover {
+      background: var(--rojo-suave);
+      color: var(--rojo-oscuro);
+    }
+
+    .btn-mes.activo {
+      background: var(--rojo-principal);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(255, 0, 56, 0.28);
+    }
+
+    .punto-examen {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rojo-principal);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .btn-mes.activo .punto-examen {
+      background: #FFFFFF;
+    }
+
+    .selector-vista {
+      display: inline-flex;
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .btn-vista {
+      background: transparent;
+      border: none;
+      color: var(--texto-sec);
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-vista.activo {
+      background: #FFFFFF;
+      color: var(--rojo-oscuro);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* =========================================================================
+       PANEL DE FILTROS INTERACTIVOS (SEDES · MÓDULOS · TIPOS)
+       ========================================================================= */
+    .panel-filtros {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-lg);
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fila-filtro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fila-filtro + .fila-filtro {
+      padding-top: 8px;
+      border-top: 1px solid var(--borde-suave);
+    }
+
+    .filtros-etiqueta {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--texto-sec);
+      min-width: 64px;
+      flex-shrink: 0;
+    }
+
+    .filtros-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .chip {
+      border: 1px solid var(--borde);
+      background: #FFFFFF;
+      color: var(--texto);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      border-color: var(--rojo-principal);
+      background: var(--rojo-suave);
+      color: var(--rojo-profundo);
+    }
+
+    .chip .punto {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .chip.activo {
+      border-width: 1.5px;
+    }
+
+    /* Estados activos para Sede */
+    .chip-sede.activo {
+      background: var(--sede-activo-bg);
+      color: var(--sede-activo-texto);
+      border-color: var(--sede-activo-bg);
+    }
+
+    /* Estados activos para Módulo */
+    .chip-modulo.activo {
+      background: var(--modulo-activo-bg);
+      color: var(--modulo-activo-texto);
+      border-color: var(--modulo-activo-bg);
+    }
+
+    /* Estados activos para Tipo */
+    .chip-tipo[data-filtro="todos"].activo {
+      background: var(--texto);
+      color: #FFFFFF;
+      border-color: var(--texto);
+    }
+    .chip-tipo[data-filtro="clase"].activo {
+      background: var(--clase-bg);
+      color: var(--clase-texto);
+      border-color: var(--clase-borde);
+    }
+    .chip-tipo[data-filtro="virtual"].activo {
+      background: var(--virtual-bg);
+      color: var(--virtual-texto);
+      border-color: var(--virtual-borde);
+    }
+    .chip-tipo[data-filtro="entrega"].activo {
+      background: var(--entrega-bg);
+      color: var(--entrega-texto);
+      border-color: var(--entrega-borde);
+    }
+    .chip-tipo[data-filtro="examen"].activo {
+      background: var(--rojo-principal);
+      color: #FFFFFF;
+      border-color: var(--rojo-principal);
+    }
+    .chip-tipo[data-filtro="examen"].activo .punto {
+      background: #FFFFFF !important;
+    }
+    .chip-tipo[data-filtro="feriado"].activo {
+      background: var(--feriado-bg);
+      color: var(--feriado-texto);
+      border-color: var(--feriado-texto);
+    }
+
+    .barra-estado-filtros {
+      padding-top: 8px;
+      border-top: 1px solid var(--borde-suave);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--texto-sec);
+    }
+
+    .btn-limpiar {
+      background: var(--rojo-suave);
+      color: var(--rojo-profundo);
+      border: 1px solid var(--rojo-hover);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-limpiar:hover {
+      background: var(--rojo-principal);
+      color: #FFFFFF;
+      border-color: var(--rojo-principal);
+    }
+
+    /* =========================================================================
+       TARJETA PRINCIPAL DEL CALENDARIO / LISTA
+       ========================================================================= */
+    .tarjeta-calendario {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-lg);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      margin-bottom: 12px;
+    }
+
+    .cabecera-mes {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--borde);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FCFDFE;
+    }
+
+    .cabecera-mes h2 {
+      font-size: 1.05rem;
+      color: var(--texto);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-mes-examenes {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--rojo-suave);
+      color: var(--rojo-oscuro);
+      border: 1px solid var(--rojo-hover);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ayuda-clic {
+      font-size: 0.76rem;
+      color: var(--texto-sec);
+    }
+
+    .dias-semana {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      background: var(--texto);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-align: center;
+    }
+
+    .dias-semana div {
+      padding: 7px 4px;
+    }
+
+    .grilla-dias {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      background: var(--borde);
+      gap: 1px;
+    }
+
+    .celda-dia {
+      background: #FFFFFF;
+      min-height: 94px;
+      padding: 6px 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .celda-dia.vacia {
+      background: #F8F9FB;
+      min-height: 76px;
+    }
+
+    .celda-dia.finde {
+      background: #FCFDFF;
+    }
+
+    .celda-dia.tiene-examen {
+      background: #FFFBFD;
+    }
+
+    .numero-dia {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--texto-sec);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .celda-dia.tiene-examen .numero-dia {
+      color: var(--rojo-principal);
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       EVENTOS DENTRO DE LA GRILLA
+       ========================================================================= */
+    .evento-pill {
+      width: 100%;
+      text-align: left;
+      border-radius: var(--radio-sm);
+      padding: 4px 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      font-family: inherit;
+    }
+
+    .evento-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(30, 35, 44, 0.12);
+    }
+
+    .evento-pill:focus-visible {
+      outline: 2px solid var(--rojo-principal);
+      outline-offset: 1px;
+    }
+
+    .evento-titulo {
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.2;
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      word-break: break-word;
+    }
+
+    .evento-meta {
+      font-size: 0.67rem;
+      opacity: 0.92;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .etiqueta-aula {
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .etiqueta-sede-mini {
+      font-size: 0.61rem;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(30, 35, 44, 0.08);
+      color: var(--texto);
+    }
+
+    /* Clases presenciales: calmo y limpio */
+    .tipo-clase {
+      background: var(--clase-bg);
+      border-color: #E2E8F0;
+      border-left: 3px solid var(--clase-borde);
+      color: var(--clase-texto);
+    }
+
+    /* Clases virtuales: azul petróleo destacado */
+    .tipo-virtual {
+      background: var(--virtual-bg);
+      border-color: #A5F3FC;
+      border-left: 3px solid var(--virtual-borde);
+      color: var(--virtual-texto);
+    }
+
+    /* Entregas Moodle: ámbar cálido */
+    .tipo-entrega {
+      background: var(--entrega-bg);
+      border-color: #FCD34D;
+      border-left: 3px solid var(--entrega-borde);
+      color: var(--entrega-texto);
+    }
+
+    /* Exámenes: protagonismo absoluto en #FF0038 */
+    .tipo-examen {
+      background: var(--examen-bg);
+      border: 1.5px solid var(--rojo-principal);
+      border-left: 4px solid var(--rojo-principal);
+      color: var(--examen-texto);
+      box-shadow: 0 2px 6px rgba(255, 0, 56, 0.14);
+    }
+
+    .tipo-examen .etiqueta-aula {
+      background: var(--rojo-principal);
+      color: #FFFFFF;
+      border-color: var(--rojo-principal);
+    }
+
+    /* Feriados: gris neutro con borde punteado */
+    .tipo-feriado {
+      background: var(--feriado-bg);
+      border: 1px dashed var(--feriado-borde);
+      color: var(--feriado-texto);
+    }
+
+    .icono-svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* =========================================================================
+       VISTA LISTA (AGENDA CRONOLÓGICA PARA MÓVIL O ESCANEO RÁPIDO)
+       ========================================================================= */
+    .vista-lista {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lista-vacia {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--texto-sec);
+      font-size: 0.88rem;
+    }
+
+    .item-lista {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radio-md);
+      border: 1px solid var(--borde);
+      background: #FFFFFF;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .item-lista:hover {
+      border-color: var(--rojo-principal);
+      box-shadow: var(--sombra);
+    }
+
+    .item-lista.tipo-examen {
+      background: var(--examen-bg);
+      border: 1.5px solid var(--rojo-principal);
+      border-left: 5px solid var(--rojo-principal);
+    }
+
+    .item-lista.tipo-feriado {
+      border-style: dashed;
+      background: #FAFAFB;
+    }
+
+    .lista-fecha {
+      min-width: 52px;
+      text-align: center;
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-sm);
+      padding: 5px 4px;
+      flex-shrink: 0;
+    }
+
+    .item-lista.tipo-examen .lista-fecha {
+      background: var(--rojo-principal);
+      border-color: var(--rojo-principal);
+    }
+
+    .lista-fecha-dia {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--texto);
+      line-height: 1.1;
+    }
+
+    .lista-fecha-sem {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--texto-sec);
+    }
+
+    .item-lista.tipo-examen .lista-fecha-dia,
+    .item-lista.tipo-examen .lista-fecha-sem {
+      color: #FFFFFF;
+    }
+
+    .lista-cuerpo {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lista-titulo {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--texto);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lista-detalles {
+      font-size: 0.8rem;
+      color: var(--texto-sec);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-tipo {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-tipo.tipo-examen {
+      background: var(--rojo-principal);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .badge-sede {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #EEF1F5;
+      color: var(--texto);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       PANELES INFERIORES (FECHAS CLAVE + RECORDATORIOS)
+       ========================================================================= */
+    .paneles-inferiores {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .panel-info {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-lg);
+      padding: 14px 16px;
+      box-shadow: var(--sombra);
+    }
+
+    .panel-info.claves {
+      border-top: 4px solid var(--rojo-principal);
+      background: var(--rojo-panel);
+    }
+
+    .panel-info.recordatorios {
+      border-top: 4px solid var(--texto);
+    }
+
+    .panel-info h3 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--texto);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .panel-info.claves h3 {
+      color: var(--rojo-profundo);
+    }
+
+    .panel-info ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .panel-info li {
+      font-size: 0.83rem;
+      color: var(--texto);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .panel-info li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      font-weight: 900;
+      color: var(--texto-sec);
+    }
+
+    .panel-info.claves li::before {
+      color: var(--rojo-principal);
+    }
+
+    /* =========================================================================
+       MODALES (DETALLE DE EVENTO Y GUÍA DE USO)
+       ========================================================================= */
+    .modal-fondo {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 35, 44, 0.56);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-fondo.abierto {
+      display: flex;
+    }
+
+    .modal-caja {
+      background: #FFFFFF;
+      border-radius: var(--radio-lg);
+      max-width: 470px;
+      width: 100%;
+      box-shadow: var(--sombra-modal);
+      overflow: hidden;
+      animation: aparecer 0.15s ease-out;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-cabecera {
+      padding: 14px 18px;
+      background: var(--texto);
+      color: #FFFFFF;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-cabecera.examen {
+      background: linear-gradient(125deg, var(--rojo-profundo), var(--rojo-principal));
+    }
+
+    .modal-cabecera.virtual {
+      background: #0F766E;
+    }
+
+    .modal-cabecera.entrega {
+      background: #B45309;
+    }
+
+    .modal-titulo {
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .btn-cerrar {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #FFFFFF;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-cerrar:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .modal-cuerpo {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-fila {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .modal-etiqueta {
+      min-width: 96px;
+      font-weight: 700;
+      color: var(--texto-sec);
+      font-size: 0.82rem;
+    }
+
+    .modal-nota {
+      background: var(--fondo);
+      border-left: 3px solid var(--rojo-principal);
+      padding: 10px 12px;
+      border-radius: 0 var(--radio-sm) var(--radio-sm) 0;
+      font-size: 0.84rem;
+      color: var(--texto);
+      margin-top: 2px;
+    }
+
+    .modal-pie {
+      padding: 10px 18px;
+      border-top: 1px solid var(--borde);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-primario {
+      background: var(--rojo-principal);
+      color: #FFFFFF;
+      border: none;
+      padding: 7px 16px;
+      border-radius: var(--radio-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primario:hover {
+      background: var(--rojo-oscuro);
+    }
+
+    .leyenda-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .leyenda-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       ADAPTACIÓN RESPONSIVE (MÓVILES < 768PX)
+       ========================================================================= */
+    @media (max-width: 768px) {
+      body {
+        padding: 8px;
+      }
+      .encabezado {
+        padding: 14px;
+      }
+      .encabezado-der {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .paneles-inferiores {
+        grid-template-columns: 1fr;
+      }
+      .barra-nav {
+        position: static;
+      }
+      .selector-vista {
+        width: 100%;
+      }
+      .btn-vista {
+        flex: 1;
+        justify-content: center;
+      }
+      .filtros-etiqueta {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <!-- ENCABEZADO INSTITUCIONAL FCEN - UNCUYO -->
+    <header class="encabezado">
+      <div class="encabezado-izq">
+        <span class="encabezado-institucion">UNCUYO · Facultad de Ciencias Exactas y Naturales</span>
+        <h1 class="encabezado-titulo">Ingreso 2027 · Cronograma Mensual</h1>
+        <p class="encabezado-subtitulo">Actividades, clases, entregas Moodle y exámenes por sede y módulo</p>
+      </div>
+      <div class="encabezado-der">
+        <span class="encabezado-lema">Naturaleza, Ciencia y Humanismo</span>
+        <button type="button" class="btn-ayuda" id="btnAbrirAyuda">
+          <svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Leyenda / Cómo usar
+        </button>
+      </div>
+    </header>
+
+    <!-- BARRA DE NAVEGACIÓN FIJA -->
+    <nav class="barra-nav" aria-label="Navegación por mes y vista">
+      <div class="nav-meses">
+        <button type="button" class="btn-flecha" id="btnAnterior" aria-label="Mes anterior">&#8592;</button>
+        <div class="pestanas" id="contenedorPestanas" role="tablist"></div>
+        <button type="button" class="btn-flecha" id="btnSiguiente" aria-label="Mes siguiente">&#8594;</button>
+      </div>
+
+      <div class="selector-vista" role="group" aria-label="Cambiar vista">
+        <button type="button" class="btn-vista activo" id="btnVistaCalendario" data-vista="calendario">
+          Calendario
+        </button>
+        <button type="button" class="btn-vista" id="btnVistaLista" data-vista="lista">
+          Lista
+        </button>
+      </div>
+    </nav>
+
+    <!-- PANEL DE FILTROS INTERACTIVOS (SEDE, MÓDULO Y TIPO) -->
+    <section class="panel-filtros" aria-label="Filtros del cronograma">
+      <!-- Fila 1: Sedes -->
+      <div class="fila-filtro">
+        <span class="filtros-etiqueta">Sede:</span>
+        <div class="filtros-chips" id="filtrosSede" role="group" aria-label="Filtrar por sede">
+          <button type="button" class="chip chip-sede activo" data-sede="todas">Todas</button>
+          <button type="button" class="chip chip-sede" data-sede="mza-manana">MZA Turno Mañana</button>
+          <button type="button" class="chip chip-sede" data-sede="mza-tarde">MZA Turno Tarde</button>
+          <button type="button" class="chip chip-sede" data-sede="san-martin">San Martín</button>
+          <button type="button" class="chip chip-sede" data-sede="alvear">Alvear</button>
+          <button type="button" class="chip chip-sede" data-sede="malargue">Malargüe</button>
+          <button type="button" class="chip chip-sede" data-sede="valle-de-uco">Valle de Uco</button>
+        </div>
+      </div>
+
+      <!-- Fila 2: Módulos -->
+      <div class="fila-filtro">
+        <span class="filtros-etiqueta">Módulo:</span>
+        <div class="filtros-chips" id="filtrosModulo" role="group" aria-label="Filtrar por módulo">
+          <button type="button" class="chip chip-modulo activo" data-modulo="todos">Todos</button>
+          <button type="button" class="chip chip-modulo" data-modulo="ambientacion">Ambientación</button>
+          <button type="button" class="chip chip-modulo" data-modulo="biologia">Biología</button>
+          <button type="button" class="chip chip-modulo" data-modulo="comprension">Comprensión de textos</button>
+          <button type="button" class="chip chip-modulo" data-modulo="fisica">Física</button>
+          <button type="button" class="chip chip-modulo" data-modulo="matematica">Matemática</button>
+          <button type="button" class="chip chip-modulo" data-modulo="quimica">Química</button>
+        </div>
+      </div>
+
+      <!-- Fila 3: Tipo de actividad -->
+      <div class="fila-filtro">
+        <span class="filtros-etiqueta">Tipo:</span>
+        <div class="filtros-chips" id="filtrosTipo" role="group" aria-label="Filtrar por tipo de actividad">
+          <button type="button" class="chip chip-tipo activo" data-filtro="todos">Todos</button>
+          <button type="button" class="chip chip-tipo" data-filtro="clase">
+            <span class="punto" style="background:#64748B;"></span>Clases presenciales
+          </button>
+          <button type="button" class="chip chip-tipo" data-filtro="virtual">
+            <span class="punto" style="background:#0891B2;"></span>Virtuales
+          </button>
+          <button type="button" class="chip chip-tipo" data-filtro="entrega">
+            <span class="punto" style="background:#D97706;"></span>Entregas Moodle
+          </button>
+          <button type="button" class="chip chip-tipo" data-filtro="examen">
+            <span class="punto" style="background:#FF0038;"></span>★ Exámenes
+          </button>
+          <button type="button" class="chip chip-tipo" data-filtro="feriado">
+            <span class="punto" style="background:#94A3B8;"></span>Feriados
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de resumen / limpieza rápida (visible solo si hay filtros activos) -->
+      <div class="barra-estado-filtros oculto" id="barraEstadoFiltros">
+        <span id="textoEstadoFiltros"></span>
+        <button type="button" class="btn-limpiar" id="btnLimpiarFiltros">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <!-- TARJETA PRINCIPAL DEL CALENDARIO / LISTA -->
+    <main class="tarjeta-calendario">
+      <div class="cabecera-mes">
+        <h2>
+          <span id="tituloMes">Marzo 2027</span>
+          <span class="badge-mes-examenes oculto" id="badgeExamenesMes"></span>
+        </h2>
+        <span class="ayuda-clic">Tocá cualquier actividad para ver sede, módulo, aula y horario</span>
+      </div>
+
+      <!-- Vista Grilla Mensual -->
+      <div id="vistaCalendario">
+        <div class="dias-semana" aria-hidden="true">
+          <div>LUN</div>
+          <div>MAR</div>
+          <div>MIÉ</div>
+          <div>JUE</div>
+          <div>VIE</div>
+          <div>SÁB</div>
+          <div>DOM</div>
+        </div>
+        <div class="grilla-dias" id="grillaDias"></div>
+      </div>
+
+      <!-- Vista Lista -->
+      <div id="vistaLista" class="vista-lista oculto"></div>
+    </main>
+
+    <!-- PANELES INFERIORES DINÁMICOS -->
+    <section class="paneles-inferiores">
+      <article class="panel-info claves">
+        <h3 id="tituloClaves">★ EXÁMENES Y FECHAS CLAVE DE MARZO</h3>
+        <ul id="listaClaves"></ul>
+      </article>
+      <article class="panel-info recordatorios">
+        <h3>RECORDATORIOS · AULAS · MOODLE</h3>
+        <ul id="listaRecordatorios"></ul>
+      </article>
+    </section>
+  </div>
+
+  <!-- MODAL DE DETALLES DEL EVENTO -->
+  <div class="modal-fondo" id="modalFondo" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-caja">
+      <div class="modal-cabecera" id="modalCabecera">
+        <h3 class="modal-titulo" id="modalTitulo">Título del evento</h3>
+        <button type="button" class="btn-cerrar" id="btnCerrarModal" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <div class="modal-fila">
+          <span class="modal-etiqueta">Tipo:</span>
+          <span id="modalTipoBadge"></span>
+        </div>
+        <div class="modal-fila">
+          <span class="modal-etiqueta">Módulo:</span>
+          <span id="modalModulo"></span>
+        </div>
+        <div class="modal-fila">
+          <span class="modal-etiqueta">Sede(s):</span>
+          <span id="modalSedes"></span>
+        </div>
+        <div class="modal-fila">
+          <span class="modal-etiqueta">Fecha:</span>
+          <span id="modalFecha"></span>
+        </div>
+        <div class="modal-fila">
+          <span class="modal-etiqueta">Horario:</span>
+          <span id="modalHorario"></span>
+        </div>
+        <div class="modal-fila">
+          <span class="modal-etiqueta">Aula / Mod.:</span>
+          <span id="modalLugar"></span>
+        </div>
+        <div class="modal-nota" id="modalNota"></div>
+      </div>
+      <div class="modal-pie">
+        <button type="button" class="btn-primario" id="btnEntendido">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE LEYENDA / CÓMO USAR -->
+  <div class="modal-fondo" id="modalAyuda" role="dialog" aria-modal="true" aria-labelledby="modalAyudaTitulo">
+    <div class="modal-caja">
+      <div class="modal-cabecera examen">
+        <h3 class="modal-titulo" id="modalAyudaTitulo">Leyenda y guía rápida</h3>
+        <button type="button" class="btn-cerrar" id="btnCerrarAyuda" aria-label="Cerrar ayuda">&times;</button>
+      </div>
+      <div class="modal-cuerpo">
+        <div class="leyenda-lista">
+          <div class="leyenda-item">
+            <span class="badge-tipo tipo-examen">★ Exámenes</span>
+            <span>Parciales y actividades evaluativas (alta prioridad).</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="badge-tipo tipo-entrega">Entregas Moodle</span>
+            <span>Trabajos prácticos o cuestionarios con fecha límite.</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="badge-tipo tipo-virtual">Virtuales</span>
+            <span>Clases sincrónicas online por Moodle.</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="badge-tipo tipo-clase">Clases presenciales</span>
+            <span>Cursado regular y encuentros de ambientación.</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="badge-tipo tipo-feriado">Feriados</span>
+            <span>Días sin actividades académicas.</span>
+          </div>
+        </div>
+        <div class="modal-nota">
+          <strong>Tip de organización:</strong> Elegí primero tu <strong>Sede</strong> y, si querés, combinala con un <strong>Módulo</strong> o un <strong>Tipo</strong> de actividad (por ejemplo, solo exámenes). Cambiá a vista <em>Lista</em> si estás desde el celular.
+        </div>
+      </div>
+      <div class="modal-pie">
+        <button type="button" class="btn-primario" id="btnCerrarAyudaOk">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       ZONA DE EDICIÓN DOCENTE: DATOS_CRONOGRAMA
+       -------------------------------------------------------------------------
+       Para agregar o modificar fechas, aulas o avisos, editá SOLO este bloque.
+
+       1) Valores permitidos en "tipo":
+          - "examen"  : Parciales y actividades evaluativas (destacado #FF0038 ★)
+          - "entrega" : Entregas en Moodle (ámbar cálido)
+          - "virtual" : Clases virtuales (azul petróleo + ícono pantalla)
+          - "clase"   : Clases presenciales y ambientación (gris pizarra calmo)
+          - "feriado" : Feriados nacionales (gris suave con borde punteado)
+
+       2) Valores permitidos en "modulo":
+          - "ambientacion" : Ambientación
+          - "biologia"     : Biología
+          - "comprension"  : Comprensión de textos
+          - "fisica"       : Física
+          - "matematica"   : Matemática
+          - "quimica"      : Química
+          - "general"      : Actividades generales o feriados (opcional)
+
+       3) Valores permitidos en "sedes" (siempre entre corchetes, podés poner una o varias):
+          - ["todas"]         : Aplica a todas las sedes (ideal para feriados o clases virtuales comunes)
+          - ["mza-manana"]    : MZA Turno Mañana
+          - ["mza-tarde"]     : MZA Turno Tarde
+          - ["san-martin"]    : San Martín
+          - ["alvear"]        : Alvear
+          - ["malargue"]      : Malargüe
+          - ["valle-de-uco"]  : Valle de Uco
+          Ejemplo compartido: ["mza-manana", "mza-tarde"]
+
+       Nota: mesIndex usa la numeración de JavaScript (2 = Marzo, 3 = Abril,
+             4 = Mayo, 5 = Junio, 6 = Julio).
+       ========================================================================= */
+    const DATOS_CRONOGRAMA = [
+      {
+        id: "marzo",
+        nombre: "Marzo",
+        anio: 2027,
+        mesIndex: 2,
+        dias: 31,
+        eventos: [
+          {
+            dia: 1,
+            titulo: "Ambientación",
+            modulo: "ambientacion",
+            sedes: ["mza-manana"],
+            horario: "9:00 a 12:00",
+            lugar: "Auditorio",
+            tipo: "clase",
+            detalle: "Jornada de ambientación universitaria para ingresantes."
+          },
+          {
+            dia: 2,
+            titulo: "Matemática",
+            modulo: "matematica",
+            sedes: ["mza-manana"],
+            horario: "8:30 a 13:00",
+            lugar: "BACT 3",
+            tipo: "clase"
+          },
+          {
+            dia: 4,
+            titulo: "Química",
+            modulo: "quimica",
+            sedes: ["mza-manana"],
+            horario: "9:00 a 13:00",
+            lugar: "BACT 3",
+            tipo: "clase"
+          },
+          {
+            dia: 5,
+            titulo: "Física",
+            modulo: "fisica",
+            sedes: ["mza-manana"],
+            horario: "10:30 a 12:30",
+            lugar: "BACT 3",
+            tipo: "clase"
+          },
+          {
+            dia: 6,
+            titulo: "Comprensión de textos",
+            modulo: "comprension",
+            sedes: ["todas"],
+            horario: "9:00 a 11:00",
+            lugar: "Virtual (Moodle)",
+            tipo: "virtual",
+            detalle: "Clase sincrónica virtual. Ingresá desde el aula de Comprensión de textos en Moodle."
+          },
+          {
+            dia: 9,
+            titulo: "Matemática (Parcial)",
+            modulo: "matematica",
+            sedes: ["mza-manana"],
+            horario: "8:30 a 13:00",
+            lugar: "BACT 3",
+            tipo: "examen",
+            detalle: "Parcial de Matemática. Recordá llegar 15 minutos antes con DNI y materiales permitidos."
+          },
+          {
+            dia: 11,
+            titulo: "Química",
+            modulo: "quimica",
+            sedes: ["mza-manana"],
+            horario: "9:00 a 13:00",
+            lugar: "BACT 3",
+            tipo: "clase"
+          },
+          {
+            dia: 12,
+            titulo: "Física",
+            modulo: "fisica",
+            sedes: ["mza-manana"],
+            horario: "10:30 a 12:30",
+            lugar: "BACT 3",
+            tipo: "clase"
+          },
+          {
+            dia: 15,
+            titulo: "Ambientación",
+            modulo: "ambientacion",
+            sedes: ["mza-manana"],
+            horario: "9:00 a 12:00",
+            lugar: "Auditorio",
+            tipo: "clase"
+          },
+          {
+            dia: 16,
+            titulo: "Matemática",
+            modulo: "matematica",
+            sedes: ["mza-manana"],
+            horario: "8:30 a 13:00",
+            lugar: "BACT 3",
+            tipo: "clase"
+          },
+          {
+            dia: 18,
+            titulo: "Química",
+            modulo: "quimica",
+            sedes: ["mza-manana"],
+            horario: "9:00 a 13:00",
+            lugar: "BACT 3",
+            tipo: "clase"
+          },
+          {
+            dia: 19,
+            titulo: "Física (Actividad evaluativa)",
+            modulo: "fisica",
+            sedes: ["mza-manana"],
+            horario: "10:30 a 12:30",
+            lugar: "BACT 3",
+            tipo: "examen",
+            detalle: "Actividad evaluativa presencial durante el horario de cursado."
+          },
+          {
+            dia: 20,
+            titulo: "Comprensión de textos",
+            modulo: "comprension",
+            sedes: ["todas"],
+            horario: "9:00 a 11:00",
+            lugar: "Virtual (Moodle)",
+            tipo: "virtual",
+            detalle: "Clase sincrónica virtual. Ingresá desde el aula de Comprensión de textos en Moodle."
+          },
+          {
+            dia: 24,
+            titulo: "Feriado: Día de la Memoria",
+            modulo: "general",
+            sedes: ["todas"],
+            horario: "Todo el día",
+            lugar: "Sin actividades",
+            tipo: "feriado"
+          },
+          {
+            dia: 26,
+            titulo: "Viernes Santo",
+            modulo: "general",
+            sedes: ["todas"],
+            horario: "Todo el día",
+            lugar: "Sin actividades",
+            tipo: "feriado"
+          }
+          /* --- EJEMPLO PARA AGREGAR BIOLOGÍA U OTRA SEDE (descomentar y completar) ---
+          ,{
+            dia: 10,
+            titulo: "Biología",
+            modulo: "biologia",
+            sedes: ["mza-tarde"],
+            horario: "15:00 a 18:00",
+            lugar: "Aula 4",
+            tipo: "clase",
+            detalle: "Primera clase de Biología — Turno Tarde."
+          }
+          */
+        ],
+        claves: [
+          "Martes 9 · Matemática — Parcial (8:30 a 13:00, BACT 3 · MZA Turno Mañana)",
+          "Viernes 19 · Física — Actividad evaluativa (10:30 a 12:30, BACT 3 · MZA Turno Mañana)"
+        ],
+        recordatorios: [
+          "Usá los botones de Sede y Módulo arriba para ver solo las actividades que te corresponden.",
+          "Las clases de Comprensión de textos (sábados 9:00 a 11:00) son virtuales por Moodle.",
+          "Aulas habituales MZA Turno Mañana: BACT 3 (cursado) y Auditorio (Ambientación)."
+        ]
+      },
+      {
+        id: "abril",
+        nombre: "Abril",
+        anio: 2027,
+        mesIndex: 3,
+        dias: 30,
+        eventos: [
+          {
+            dia: 2,
+            titulo: "Feriado: Malvinas",
+            modulo: "general",
+            sedes: ["todas"],
+            horario: "Todo el día",
+            lugar: "Sin actividades",
+            tipo: "feriado"
+          }
+        ],
+        claves: [
+          "Próximamente se publicarán los exámenes y fechas clave de abril."
+        ],
+        recordatorios: [
+          "Consultá Moodle ante cambios de aula o horarios de consulta."
+        ]
+      },
+      {
+        id: "mayo",
+        nombre: "Mayo",
+        anio: 2027,
+        mesIndex: 4,
+        dias: 31,
+        eventos: [
+          {
+            dia: 1,
+            titulo: "Feriado: Día del Trabajador",
+            modulo: "general",
+            sedes: ["todas"],
+            horario: "Todo el día",
+            lugar: "Sin actividades",
+            tipo: "feriado"
+          },
+          {
+            dia: 25,
+            titulo: "Feriado: Revolución de Mayo",
+            modulo: "general",
+            sedes: ["todas"],
+            horario: "Todo el día",
+            lugar: "Sin actividades",
+            tipo: "feriado"
+          }
+        ],
+        claves: [
+          "Próximamente se publicarán los exámenes y fechas clave de mayo."
+        ],
+        recordatorios: [
+          "Consultá Moodle ante cambios de aula o horarios de consulta."
+        ]
+      },
+      {
+        id: "junio",
+        nombre: "Junio",
+        anio: 2027,
+        mesIndex: 5,
+        dias: 30,
+        eventos: [
+          {
+            dia: 20,
+            titulo: "Feriado: Paso a la Inmortalidad del Gral. Belgrano",
+            modulo: "general",
+            sedes: ["todas"],
+            horario: "Todo el día",
+            lugar: "Sin actividades",
+            tipo: "feriado"
+          }
+        ],
+        claves: [
+          "Próximamente se publicarán los exámenes y fechas clave de junio."
+        ],
+        recordatorios: [
+          "Consultá Moodle ante cambios de aula o horarios de consulta."
+        ]
+      },
+      {
+        id: "julio",
+        nombre: "Julio",
+        anio: 2027,
+        mesIndex: 6,
+        dias: 31,
+        eventos: [
+          {
+            dia: 9,
+            titulo: "Feriado: Día de la Independencia",
+            modulo: "general",
+            sedes: ["todas"],
+            horario: "Todo el día",
+            lugar: "Sin actividades",
+            tipo: "feriado"
+          }
+        ],
+        claves: [
+          "Próximamente se publicarán los exámenes y fechas clave de julio."
+        ],
+        recordatorios: [
+          "Consultá Moodle ante cambios de aula o horarios de consulta."
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       LÓGICA DE INTERFAZ Y RENDERIZADO (NO NECESITA EDICIÓN DOCENTE)
+       ========================================================================= */
+    const NOMBRES_DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+    const NOMBRES_DIAS_CORTOS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+
+    const ETIQUETAS_TIPO = {
+      clase: "Clase presencial",
+      virtual: "Clase virtual",
+      entrega: "Entrega Moodle",
+      examen: "★ Examen / Evaluación",
+      feriado: "Feriado"
+    };
+
+    const ETIQUETAS_MODULO = {
+      ambientacion: "Ambientación",
+      biologia: "Biología",
+      comprension: "Comprensión de textos",
+      fisica: "Física",
+      matematica: "Matemática",
+      quimica: "Química",
+      general: "General"
+    };
+
+    const ETIQUETAS_SEDE = {
+      "todas": "Todas las sedes",
+      "mza-manana": "MZA Turno Mañana",
+      "mza-tarde": "MZA Turno Tarde",
+      "san-martin": "San Martín",
+      "alvear": "Alvear",
+      "malargue": "Malargüe",
+      "valle-de-uco": "Valle de Uco"
+    };
+
+    const ETIQUETAS_SEDE_CORTAS = {
+      "mza-manana": "MZA TM",
+      "mza-tarde": "MZA TT",
+      "san-martin": "S. Martín",
+      "alvear": "Alvear",
+      "malargue": "Malargüe",
+      "valle-de-uco": "V. de Uco"
+    };
+
+    const DETALLE_POR_DEFECTO = {
+      clase: "Cursado presencial regular. Consultá el aula de Moodle por material previo o guías.",
+      virtual: "Clase sincrónica virtual. Ingresá a través del enlace publicado en Moodle.",
+      entrega: "Entrega obligatoria por plataforma Moodle. Verificá el horario límite de cierre.",
+      examen: "Instancia evaluativa. Te recomendamos iniciar el repaso con anticipación.",
+      feriado: "Feriado nacional. No hay actividades académicas presenciales ni virtuales."
+    };
+
+    // Íconos SVG inline livianos
+    const ICONOS_TIPO = {
+      virtual: '<svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+      entrega: '<svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+      examen: '<svg class="icono-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>'
+    };
+
+    let indiceMesActivo = 0;
+    let filtroSede = "todas";
+    let filtroModulo = "todos";
+    let filtroTipo = "todos";
+    let vistaActiva = window.innerWidth < 768 ? "lista" : "calendario";
+
+    // Referencias DOM
+    const contenedorPestanas = document.getElementById("contenedorPestanas");
+    const btnAnterior = document.getElementById("btnAnterior");
+    const btnSiguiente = document.getElementById("btnSiguiente");
+    const btnVistaCalendario = document.getElementById("btnVistaCalendario");
+    const btnVistaLista = document.getElementById("btnVistaLista");
+    const tituloMes = document.getElementById("tituloMes");
+    const badgeExamenesMes = document.getElementById("badgeExamenesMes");
+    const vistaCalendario = document.getElementById("vistaCalendario");
+    const vistaLista = document.getElementById("vistaLista");
+    const grillaDias = document.getElementById("grillaDias");
+    const tituloClaves = document.getElementById("tituloClaves");
+    const listaClaves = document.getElementById("listaClaves");
+    const listaRecordatorios = document.getElementById("listaRecordatorios");
+    const barraEstadoFiltros = document.getElementById("barraEstadoFiltros");
+    const textoEstadoFiltros = document.getElementById("textoEstadoFiltros");
+    const btnLimpiarFiltros = document.getElementById("btnLimpiarFiltros");
+
+    // Modal evento
+    const modalFondo = document.getElementById("modalFondo");
+    const modalCabecera = document.getElementById("modalCabecera");
+    const modalTitulo = document.getElementById("modalTitulo");
+    const modalTipoBadge = document.getElementById("modalTipoBadge");
+    const modalModulo = document.getElementById("modalModulo");
+    const modalSedes = document.getElementById("modalSedes");
+    const modalFecha = document.getElementById("modalFecha");
+    const modalHorario = document.getElementById("modalHorario");
+    const modalLugar = document.getElementById("modalLugar");
+    const modalNota = document.getElementById("modalNota");
+    const btnCerrarModal = document.getElementById("btnCerrarModal");
+    const btnEntendido = document.getElementById("btnEntendido");
+
+    // Modal ayuda
+    const modalAyuda = document.getElementById("modalAyuda");
+    const btnAbrirAyuda = document.getElementById("btnAbrirAyuda");
+    const btnCerrarAyuda = document.getElementById("btnCerrarAyuda");
+    const btnCerrarAyudaOk = document.getElementById("btnCerrarAyudaOk");
+
+    function obtenerInicioSemana(mes) {
+      const jsDay = new Date(mes.anio, mes.mesIndex, 1).getDay(); // 0=Dom, 1=Lun...
+      return (jsDay + 6) % 7;
+    }
+
+    function obtenerDiaSemana(mes, dia) {
+      return (obtenerInicioSemana(mes) + (dia - 1)) % 7;
+    }
+
+    function formatearSedesEvento(sedes, cortas) {
+      if (!sedes || sedes.length === 0 || sedes.includes("todas")) {
+        return cortas ? "" : ETIQUETAS_SEDE["todas"];
+      }
+      const mapa = cortas ? ETIQUETAS_SEDE_CORTAS : ETIQUETAS_SEDE;
+      return sedes.map(s => mapa[s] || s).join(" · ");
+    }
+
+    function coincideConFiltros(ev) {
+      // Filtro por Sede (si el evento no define sedes o tiene "todas", se muestra en todas las sedes)
+      const sedesEv = ev.sedes && ev.sedes.length ? ev.sedes : ["todas"];
+      const okSede = filtroSede === "todas" || sedesEv.includes("todas") || sedesEv.includes(filtroSede);
+
+      // Filtro por Módulo
+      const okModulo = filtroModulo === "todos" || ev.modulo === filtroModulo;
+
+      // Filtro por Tipo
+      const okTipo = filtroTipo === "todos" || ev.tipo === filtroTipo;
+
+      return okSede && okModulo && okTipo;
+    }
+
+    function obtenerEventosFiltrados(mes) {
+      return mes.eventos.filter(coincideConFiltros);
+    }
+
+    function renderizarPestanas() {
+      contenedorPestanas.innerHTML = "";
+      DATOS_CRONOGRAMA.forEach((mes, idx) => {
+        const tieneExamen = obtenerEventosFiltrados(mes).some(ev => ev.tipo === "examen");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-mes" + (idx === indiceMesActivo ? " activo" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", idx === indiceMesActivo ? "true" : "false");
+        btn.innerHTML = `<span>${mes.nombre}</span>${tieneExamen ? '<span class="punto-examen" title="Mes con exámenes"></span>' : ""}`;
+        btn.addEventListener("click", () => {
+          indiceMesActivo = idx;
+          renderizarTodo();
+        });
+        contenedorPestanas.appendChild(btn);
+      });
+
+      btnAnterior.disabled = indiceMesActivo === 0;
+      btnSiguiente.disabled = indiceMesActivo === DATOS_CRONOGRAMA.length - 1;
+    }
+
+    function actualizarBotonesVista() {
+      btnVistaCalendario.classList.toggle("activo", vistaActiva === "calendario");
+      btnVistaLista.classList.toggle("activo", vistaActiva === "lista");
+      vistaCalendario.classList.toggle("oculto", vistaActiva !== "calendario");
+      vistaLista.classList.toggle("oculto", vistaActiva !== "lista");
+    }
+
+    function actualizarEstadoFiltros(mes, cantFiltrados) {
+      const hayFiltros = filtroSede !== "todas" || filtroModulo !== "todos" || filtroTipo !== "todos";
+      barraEstadoFiltros.classList.toggle("oculto", !hayFiltros);
+
+      if (hayFiltros) {
+        const partes = [];
+        if (filtroSede !== "todas") partes.push(`Sede: <strong>${ETIQUETAS_SEDE[filtroSede]}</strong>`);
+        if (filtroModulo !== "todos") partes.push(`Módulo: <strong>${ETIQUETAS_MODULO[filtroModulo]}</strong>`);
+        if (filtroTipo !== "todos") partes.push(`Tipo: <strong>${ETIQUETAS_TIPO[filtroTipo]}</strong>`);
+        const textoCant = cantFiltrados === 1 ? "1 actividad" : `${cantFiltrados} actividades`;
+        textoEstadoFiltros.innerHTML = `Mostrando ${textoCant} en ${mes.nombre} (${partes.join(" · ")})`;
+      }
+    }
+
+    function renderizarCalendario(mes) {
+      grillaDias.innerHTML = "";
+      const eventosFiltrados = obtenerEventosFiltrados(mes);
+      const inicioSemana = obtenerInicioSemana(mes);
+
+      // Celdas vacías iniciales
+      for (let i = 0; i < inicioSemana; i++) {
+        const vacia = document.createElement("div");
+        vacia.className = "celda-dia vacia";
+        grillaDias.appendChild(vacia);
+      }
+
+      // Celdas de cada día
+      for (let dia = 1; dia <= mes.dias; dia++) {
+        const diaSem = obtenerDiaSemana(mes, dia);
+        const eventosDia = eventosFiltrados.filter(ev => ev.dia === dia);
+        const tieneExamen = eventosDia.some(ev => ev.tipo === "examen");
+
+        const celda = document.createElement("div");
+        celda.className = "celda-dia" +
+          (diaSem >= 5 ? " finde" : "") +
+          (tieneExamen ? " tiene-examen" : "");
+
+        const num = document.createElement("div");
+        num.className = "numero-dia";
+        num.innerHTML = `<span>${dia}</span>${tieneExamen ? '<span style="font-size:0.72rem;" title="Día de examen">★</span>' : ""}`;
+        celda.appendChild(num);
+
+        eventosDia.forEach(ev => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "evento-pill tipo-" + ev.tipo;
+          const icono = ICONOS_TIPO[ev.tipo] || "";
+          const sedeCorta = filtroSede === "todas" ? formatearSedesEvento(ev.sedes, true) : "";
+
+          btn.innerHTML = `
+            <span class="evento-titulo">${icono}<span>${ev.titulo}</span></span>
+            <span class="evento-meta">
+              <span>${ev.horario}</span>
+              <span class="etiqueta-aula">${ev.lugar}</span>
+              ${sedeCorta ? `<span class="etiqueta-sede-mini">${sedeCorta}</span>` : ""}
+            </span>
+          `;
+          btn.addEventListener("click", () => abrirModalEvento(mes, ev));
+          celda.appendChild(btn);
+        });
+
+        grillaDias.appendChild(celda);
+      }
+
+      // Completar última fila
+      const totalCeldas = inicioSemana + mes.dias;
+      const resto = totalCeldas % 7;
+      if (resto !== 0) {
+        for (let i = 0; i < 7 - resto; i++) {
+          const vacia = document.createElement("div");
+          vacia.className = "celda-dia vacia";
+          grillaDias.appendChild(vacia);
+        }
+      }
+    }
+
+    function renderizarLista(mes) {
+      vistaLista.innerHTML = "";
+      const eventosFiltrados = [...obtenerEventosFiltrados(mes)].sort((a, b) => a.dia - b.dia);
+
+      if (eventosFiltrados.length === 0) {
+        vistaLista.innerHTML = `<div class="lista-vacia">No hay actividades cargadas para la combinación de filtros seleccionada en ${mes.nombre}.</div>`;
+        return;
+      }
+
+      eventosFiltrados.forEach(ev => {
+        const diaSem = obtenerDiaSemana(mes, ev.dia);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "item-lista" + (ev.tipo === "examen" ? " tipo-examen" : ev.tipo === "feriado" ? " tipo-feriado" : "");
+        const icono = ICONOS_TIPO[ev.tipo] || "";
+        const textoSede = formatearSedesEvento(ev.sedes, false);
+
+        btn.innerHTML = `
+          <div class="lista-fecha">
+            <div class="lista-fecha-dia">${ev.dia}</div>
+            <div class="lista-fecha-sem">${NOMBRES_DIAS_CORTOS[diaSem]}</div>
+          </div>
+          <div class="lista-cuerpo">
+            <div class="lista-titulo">
+              ${icono}
+              <span>${ev.titulo}</span>
+              <span class="badge-tipo tipo-${ev.tipo}">${ETIQUETAS_TIPO[ev.tipo] || ev.tipo}</span>
+              <span class="badge-sede">${textoSede}</span>
+            </div>
+            <div class="lista-detalles">
+              <span><strong>Horario:</strong> ${ev.horario}</span>
+              <span><strong>Aula / Mod.:</strong> ${ev.lugar}</span>
+            </div>
+          </div>
+        `;
+        btn.addEventListener("click", () => abrirModalEvento(mes, ev));
+        vistaLista.appendChild(btn);
+      });
+    }
+
+    function renderizarPaneles(mes) {
+      tituloClaves.textContent = `★ EXÁMENES Y FECHAS CLAVE DE ${mes.nombre.toUpperCase()}`;
+      listaClaves.innerHTML = mes.claves.map(item => `<li>${item}</li>`).join("");
+      listaRecordatorios.innerHTML = mes.recordatorios.map(item => `<li>${item}</li>`).join("");
+    }
+
+    function abrirModalEvento(mes, ev) {
+      const diaSem = obtenerDiaSemana(mes, ev.dia);
+      modalTitulo.textContent = ev.titulo;
+      modalCabecera.className = "modal-cabecera " + ev.tipo;
+      modalTipoBadge.innerHTML = `<span class="badge-tipo tipo-${ev.tipo}">${ETIQUETAS_TIPO[ev.tipo] || ev.tipo}</span>`;
+      modalModulo.textContent = ETIQUETAS_MODULO[ev.modulo] || "General";
+      modalSedes.textContent = formatearSedesEvento(ev.sedes, false);
+      modalFecha.textContent = `${NOMBRES_DIAS[diaSem]} ${ev.dia} de ${mes.nombre.toLowerCase()} de ${mes.anio}`;
+      modalHorario.textContent = ev.horario;
+      modalLugar.textContent = ev.lugar;
+      modalNota.textContent = ev.detalle || DETALLE_POR_DEFECTO[ev.tipo] || "Consultá el aula de Moodle por novedades.";
+      modalFondo.classList.add("abierto");
+      btnCerrarModal.focus();
+    }
+
+    function cerrarModales() {
+      modalFondo.classList.remove("abierto");
+      modalAyuda.classList.remove("abierto");
+    }
+
+    function renderizarTodo() {
+      const mes = DATOS_CRONOGRAMA[indiceMesActivo];
+      const eventosFiltrados = obtenerEventosFiltrados(mes);
+      tituloMes.textContent = `${mes.nombre} ${mes.anio}`;
+
+      const cantExamenes = eventosFiltrados.filter(ev => ev.tipo === "examen").length;
+      if (cantExamenes > 0) {
+        badgeExamenesMes.textContent = cantExamenes === 1 ? "1 evaluación" : `${cantExamenes} evaluaciones`;
+        badgeExamenesMes.classList.remove("oculto");
+      } else {
+        badgeExamenesMes.classList.add("oculto");
+      }
+
+      renderizarPestanas();
+      actualizarBotonesVista();
+      actualizarEstadoFiltros(mes, eventosFiltrados.length);
+      renderizarCalendario(mes);
+      renderizarLista(mes);
+      renderizarPaneles(mes);
+    }
+
+    // Eventos de navegación
+    btnAnterior.addEventListener("click", () => {
+      if (indiceMesActivo > 0) {
+        indiceMesActivo--;
+        renderizarTodo();
+      }
+    });
+
+    btnSiguiente.addEventListener("click", () => {
+      if (indiceMesActivo < DATOS_CRONOGRAMA.length - 1) {
+        indiceMesActivo++;
+        renderizarTodo();
+      }
+    });
+
+    btnVistaCalendario.addEventListener("click", () => {
+      vistaActiva = "calendario";
+      actualizarBotonesVista();
+    });
+
+    btnVistaLista.addEventListener("click", () => {
+      vistaActiva = "lista";
+      actualizarBotonesVista();
+    });
+
+    // Filtros de Sede
+    document.querySelectorAll(".chip-sede").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip-sede").forEach(c => c.classList.remove("activo"));
+        chip.classList.add("activo");
+        filtroSede = chip.dataset.sede;
+        renderizarTodo();
+      });
+    });
+
+    // Filtros de Módulo
+    document.querySelectorAll(".chip-modulo").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip-modulo").forEach(c => c.classList.remove("activo"));
+        chip.classList.add("activo");
+        filtroModulo = chip.dataset.modulo;
+        renderizarTodo();
+      });
+    });
+
+    // Filtros de Tipo
+    document.querySelectorAll(".chip-tipo").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip-tipo").forEach(c => c.classList.remove("activo"));
+        chip.classList.add("activo");
+        filtroTipo = chip.dataset.filtro;
+        renderizarTodo();
+      });
+    });
+
+    // Limpiar todos los filtros
+    btnLimpiarFiltros.addEventListener("click", () => {
+      filtroSede = "todas";
+      filtroModulo = "todos";
+      filtroTipo = "todos";
+
+      document.querySelectorAll(".chip-sede").forEach(c => c.classList.toggle("activo", c.dataset.sede === "todas"));
+      document.querySelectorAll(".chip-modulo").forEach(c => c.classList.toggle("activo", c.dataset.modulo === "todos"));
+      document.querySelectorAll(".chip-tipo").forEach(c => c.classList.toggle("activo", c.dataset.filtro === "todos"));
+
+      renderizarTodo();
+    });
+
+    // Modales y accesibilidad
+    btnAbrirAyuda.addEventListener("click", () => {
+      modalAyuda.classList.add("abierto");
+      btnCerrarAyuda.focus();
+    });
+    btnCerrarModal.addEventListener("click", cerrarModales);
+    btnEntendido.addEventListener("click", cerrarModales);
+    btnCerrarAyuda.addEventListener("click", cerrarModales);
+    btnCerrarAyudaOk.addEventListener("click", cerrarModales);
+
+    [modalFondo, modalAyuda].forEach(overlay => {
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) cerrarModales();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") cerrarModales();
+    });
+
+    window.onload = function () {
+      renderizarTodo();
+    };
+  </script>
+</body>
+</html>
