@@ -370,21 +370,18 @@
       border-width: 1.5px;
     }
 
-    /* Estados activos para Sede */
     .chip-sede.activo {
       background: var(--sede-activo-bg);
       color: var(--sede-activo-texto);
       border-color: var(--sede-activo-bg);
     }
 
-    /* Estados activos para Módulo */
     .chip-modulo.activo {
       background: var(--modulo-activo-bg);
       color: var(--modulo-activo-texto);
       border-color: var(--modulo-activo-bg);
     }
 
-    /* Estados activos para Tipo */
     .chip-tipo[data-filtro="todos"].activo {
       background: var(--texto);
       color: #FFFFFF;
@@ -493,9 +490,74 @@
       border-radius: 999px;
     }
 
+    .cabecera-der {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
     .ayuda-clic {
       font-size: 0.76rem;
       color: var(--texto-sec);
+    }
+
+    .estado-sync {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #E2E8F0;
+    }
+
+    .estado-sync.ok {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #A7F3D0;
+    }
+
+    .estado-sync.error {
+      background: #FEF2F2;
+      color: #991B1B;
+      border-color: #FECACA;
+    }
+
+    .btn-recargar {
+      background: transparent;
+      border: 1px solid currentColor;
+      color: inherit;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      opacity: 0.85;
+    }
+
+    .btn-recargar:hover {
+      opacity: 1;
+    }
+
+    .aviso-datos {
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      background: #FEF2F2;
+      color: #991B1B;
+      border-bottom: 1px solid #FECACA;
+    }
+
+    .contenedor-grilla {
+      overflow-x: auto;
+    }
+
+    .grilla-interna {
+      min-width: 640px;
     }
 
     .dias-semana {
@@ -620,7 +682,6 @@
       color: var(--texto);
     }
 
-    /* Clases presenciales: calmo y limpio */
     .tipo-clase {
       background: var(--clase-bg);
       border-color: #E2E8F0;
@@ -628,7 +689,6 @@
       color: var(--clase-texto);
     }
 
-    /* Clases virtuales: azul petróleo destacado */
     .tipo-virtual {
       background: var(--virtual-bg);
       border-color: #A5F3FC;
@@ -636,7 +696,6 @@
       color: var(--virtual-texto);
     }
 
-    /* Entregas Moodle: ámbar cálido */
     .tipo-entrega {
       background: var(--entrega-bg);
       border-color: #FCD34D;
@@ -644,7 +703,6 @@
       color: var(--entrega-texto);
     }
 
-    /* Exámenes: protagonismo absoluto en #FF0038 */
     .tipo-examen {
       background: var(--examen-bg);
       border: 1.5px solid var(--rojo-principal);
@@ -659,7 +717,6 @@
       border-color: var(--rojo-principal);
     }
 
-    /* Feriados: gris neutro con borde punteado */
     .tipo-feriado {
       background: var(--feriado-bg);
       border: 1px dashed var(--feriado-borde);
@@ -869,6 +926,23 @@
 
     .panel-info.claves li::before {
       color: var(--rojo-principal);
+    }
+
+    .btn-clave-item {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .btn-clave-item:hover {
+      color: var(--rojo-profundo);
+      text-decoration: underline;
     }
 
     /* =========================================================================
@@ -1142,7 +1216,7 @@
             <span class="punto" style="background:#D97706;"></span>Entregas Moodle
           </button>
           <button type="button" class="chip chip-tipo" data-filtro="examen">
-            <span class="punto" style="background:#FF0038;"></span>★ Exámenes
+            <span class="punto" style="background:#FF0038;"></span>&#9733; Exámenes
           </button>
           <button type="button" class="chip chip-tipo" data-filtro="feriado">
             <span class="punto" style="background:#94A3B8;"></span>Feriados
@@ -1150,7 +1224,7 @@
         </div>
       </div>
 
-      <!-- Barra de resumen / limpieza rápida (visible solo si hay filtros activos) -->
+      <!-- Barra de resumen / limpieza rápida -->
       <div class="barra-estado-filtros oculto" id="barraEstadoFiltros">
         <span id="textoEstadoFiltros"></span>
         <button type="button" class="btn-limpiar" id="btnLimpiarFiltros">Limpiar filtros</button>
@@ -1164,21 +1238,31 @@
           <span id="tituloMes">Marzo 2027</span>
           <span class="badge-mes-examenes oculto" id="badgeExamenesMes"></span>
         </h2>
-        <span class="ayuda-clic">Tocá cualquier actividad para ver sede, módulo, aula y horario</span>
+        <div class="cabecera-der">
+          <span class="ayuda-clic">Tocá cualquier actividad para ver detalles</span>
+          <span class="estado-sync" id="estadoSync">
+            <span id="textoEstadoSync">Cargando planilla...</span>
+            <button type="button" class="btn-recargar" id="btnRecargar" title="Volver a leer Google Sheets">Actualizar</button>
+          </span>
+        </div>
       </div>
 
+      <div class="aviso-datos oculto" id="avisoDatos"></div>
+
       <!-- Vista Grilla Mensual -->
-      <div id="vistaCalendario">
-        <div class="dias-semana" aria-hidden="true">
-          <div>LUN</div>
-          <div>MAR</div>
-          <div>MIÉ</div>
-          <div>JUE</div>
-          <div>VIE</div>
-          <div>SÁB</div>
-          <div>DOM</div>
+      <div id="vistaCalendario" class="contenedor-grilla">
+        <div class="grilla-interna">
+          <div class="dias-semana" aria-hidden="true">
+            <div>LUN</div>
+            <div>MAR</div>
+            <div>MIÉ</div>
+            <div>JUE</div>
+            <div>VIE</div>
+            <div>SÁB</div>
+            <div>DOM</div>
+          </div>
+          <div class="grilla-dias" id="grillaDias"></div>
         </div>
-        <div class="grilla-dias" id="grillaDias"></div>
       </div>
 
       <!-- Vista Lista -->
@@ -1188,432 +1272,108 @@
     <!-- PANELES INFERIORES DINÁMICOS -->
     <section class="paneles-inferiores">
       <article class="panel-info claves">
-        <h3 id="tituloClaves">★ EXÁMENES Y FECHAS CLAVE DE MARZO</h3>
-        <ul id="listaClaves"></ul>
+        <h3>&#9733; Exámenes y fechas clave del mes</h3>
+        <ul id="listaFechasClave">
+          <li>Cargando fechas clave...</li>
+        </ul>
       </article>
+
       <article class="panel-info recordatorios">
-        <h3>RECORDATORIOS · AULAS · MOODLE</h3>
-        <ul id="listaRecordatorios"></ul>
+        <h3>Recordatorios importantes</h3>
+        <ul id="listaRecordatorios">
+          <li>Filtrá por tu <strong>Sede</strong> y <strong>Módulo</strong> para ver únicamente tu cursado.</li>
+          <li>Para los exámenes parciales y recuperatorios recordá asistir con <strong>DNI</strong> y los materiales permitidos.</li>
+          <li>Revisá el aula de <strong>Moodle</strong> antes de cada entrega o clase virtual para confirmar enlaces y consignas.</li>
+          <li>Este cronograma se actualiza automáticamente cuando el equipo docente modifica aulas, horarios o fechas.</li>
+        </ul>
       </article>
     </section>
   </div>
 
-  <!-- MODAL DE DETALLES DEL EVENTO -->
-  <div class="modal-fondo" id="modalFondo" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+  <!-- MODAL DE DETALLE DE ACTIVIDAD -->
+  <div class="modal-fondo" id="modalEvento" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
     <div class="modal-caja">
       <div class="modal-cabecera" id="modalCabecera">
-        <h3 class="modal-titulo" id="modalTitulo">Título del evento</h3>
-        <button type="button" class="btn-cerrar" id="btnCerrarModal" aria-label="Cerrar ventana">&times;</button>
+        <h3 class="modal-titulo" id="modalTitulo">Detalle de actividad</h3>
+        <button type="button" class="btn-cerrar" id="btnCerrarModal" aria-label="Cerrar">&times;</button>
       </div>
-      <div class="modal-cuerpo">
-        <div class="modal-fila">
-          <span class="modal-etiqueta">Tipo:</span>
-          <span id="modalTipoBadge"></span>
-        </div>
-        <div class="modal-fila">
-          <span class="modal-etiqueta">Módulo:</span>
-          <span id="modalModulo"></span>
-        </div>
-        <div class="modal-fila">
-          <span class="modal-etiqueta">Sede(s):</span>
-          <span id="modalSedes"></span>
-        </div>
-        <div class="modal-fila">
-          <span class="modal-etiqueta">Fecha:</span>
-          <span id="modalFecha"></span>
-        </div>
-        <div class="modal-fila">
-          <span class="modal-etiqueta">Horario:</span>
-          <span id="modalHorario"></span>
-        </div>
-        <div class="modal-fila">
-          <span class="modal-etiqueta">Aula / Mod.:</span>
-          <span id="modalLugar"></span>
-        </div>
-        <div class="modal-nota" id="modalNota"></div>
-      </div>
+      <div class="modal-cuerpo" id="modalCuerpo"></div>
       <div class="modal-pie">
-        <button type="button" class="btn-primario" id="btnEntendido">Entendido</button>
+        <button type="button" class="btn-primario" id="btnCerrarModalPie">Entendido</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL DE LEYENDA / CÓMO USAR -->
-  <div class="modal-fondo" id="modalAyuda" role="dialog" aria-modal="true" aria-labelledby="modalAyudaTitulo">
+  <div class="modal-fondo" id="modalAyuda" role="dialog" aria-modal="true" aria-labelledby="tituloAyuda">
     <div class="modal-caja">
       <div class="modal-cabecera examen">
-        <h3 class="modal-titulo" id="modalAyudaTitulo">Leyenda y guía rápida</h3>
-        <button type="button" class="btn-cerrar" id="btnCerrarAyuda" aria-label="Cerrar ayuda">&times;</button>
+        <h3 class="modal-titulo" id="tituloAyuda">Leyenda y cómo usar el cronograma</h3>
+        <button type="button" class="btn-cerrar" id="btnCerrarAyuda" aria-label="Cerrar">&times;</button>
       </div>
       <div class="modal-cuerpo">
+        <p style="font-size: 0.85rem; color: var(--texto-sec);">
+          Elegí tu <strong>Sede</strong> y el <strong>Módulo</strong> en los filtros superiores. Tocá cualquier tarjeta del calendario o de la lista para ver horario, aula y observaciones.
+        </p>
         <div class="leyenda-lista">
           <div class="leyenda-item">
-            <span class="badge-tipo tipo-examen">★ Exámenes</span>
-            <span>Parciales y actividades evaluativas (alta prioridad).</span>
+            <span class="badge-tipo tipo-clase">Clase presencial</span>
+            <span>Cursado regular en aula o laboratorio.</span>
           </div>
           <div class="leyenda-item">
-            <span class="badge-tipo tipo-entrega">Entregas Moodle</span>
-            <span>Trabajos prácticos o cuestionarios con fecha límite.</span>
+            <span class="badge-tipo tipo-virtual">Virtual</span>
+            <span>Encuentro sincrónico o actividad virtual.</span>
           </div>
           <div class="leyenda-item">
-            <span class="badge-tipo tipo-virtual">Virtuales</span>
-            <span>Clases sincrónicas online por Moodle.</span>
+            <span class="badge-tipo tipo-entrega">Entrega Moodle</span>
+            <span>Vencimiento de trabajos prácticos o cuestionarios.</span>
           </div>
           <div class="leyenda-item">
-            <span class="badge-tipo tipo-clase">Clases presenciales</span>
-            <span>Cursado regular y encuentros de ambientación.</span>
+            <span class="badge-tipo tipo-examen">&#9733; Examen</span>
+            <span>Parciales, integradores y recuperatorios.</span>
           </div>
           <div class="leyenda-item">
-            <span class="badge-tipo tipo-feriado">Feriados</span>
-            <span>Días sin actividades académicas.</span>
+            <span class="badge-tipo tipo-feriado">Feriado</span>
+            <span>Días no laborables sin dictado de clases.</span>
           </div>
-        </div>
-        <div class="modal-nota">
-          <strong>Tip de organización:</strong> Elegí primero tu <strong>Sede</strong> y, si querés, combinala con un <strong>Módulo</strong> o un <strong>Tipo</strong> de actividad (por ejemplo, solo exámenes). Cambiá a vista <em>Lista</em> si estás desde el celular.
         </div>
       </div>
       <div class="modal-pie">
-        <button type="button" class="btn-primario" id="btnCerrarAyudaOk">Listo</button>
+        <button type="button" class="btn-primario" id="btnCerrarAyudaPie">Cerrar</button>
       </div>
     </div>
   </div>
 
   <script>
     /* =========================================================================
-       ZONA DE EDICIÓN DOCENTE: DATOS_CRONOGRAMA
-       -------------------------------------------------------------------------
-       Para agregar o modificar fechas, aulas o avisos, editá SOLO este bloque.
-
-       1) Valores permitidos en "tipo":
-          - "examen"  : Parciales y actividades evaluativas (destacado #FF0038 ★)
-          - "entrega" : Entregas en Moodle (ámbar cálido)
-          - "virtual" : Clases virtuales (azul petróleo + ícono pantalla)
-          - "clase"   : Clases presenciales y ambientación (gris pizarra calmo)
-          - "feriado" : Feriados nacionales (gris suave con borde punteado)
-
-       2) Valores permitidos en "modulo":
-          - "ambientacion" : Ambientación
-          - "biologia"     : Biología
-          - "comprension"  : Comprensión de textos
-          - "fisica"       : Física
-          - "matematica"   : Matemática
-          - "quimica"      : Química
-          - "general"      : Actividades generales o feriados (opcional)
-
-       3) Valores permitidos en "sedes" (siempre entre corchetes, podés poner una o varias):
-          - ["todas"]         : Aplica a todas las sedes (ideal para feriados o clases virtuales comunes)
-          - ["mza-manana"]    : MZA Turno Mañana
-          - ["mza-tarde"]     : MZA Turno Tarde
-          - ["san-martin"]    : San Martín
-          - ["alvear"]        : Alvear
-          - ["malargue"]      : Malargüe
-          - ["valle-de-uco"]  : Valle de Uco
-          Ejemplo compartido: ["mza-manana", "mza-tarde"]
-
-       Nota: mesIndex usa la numeración de JavaScript (2 = Marzo, 3 = Abril,
-             4 = Mayo, 5 = Junio, 6 = Julio).
+       CONFIGURACIÓN DE GOOGLE SHEETS (CSV PUBLICADOS)
        ========================================================================= */
-    const DATOS_CRONOGRAMA = [
-      {
-        id: "marzo",
-        nombre: "Marzo",
-        anio: 2027,
-        mesIndex: 2,
-        dias: 31,
-        eventos: [
-          {
-            dia: 1,
-            titulo: "Ambientación",
-            modulo: "ambientacion",
-            sedes: ["mza-manana"],
-            horario: "9:00 a 12:00",
-            lugar: "Auditorio",
-            tipo: "clase",
-            detalle: "Jornada de ambientación universitaria para ingresantes."
-          },
-          {
-            dia: 2,
-            titulo: "Matemática",
-            modulo: "matematica",
-            sedes: ["mza-manana"],
-            horario: "8:30 a 13:00",
-            lugar: "BACT 3",
-            tipo: "clase"
-          },
-          {
-            dia: 4,
-            titulo: "Química",
-            modulo: "quimica",
-            sedes: ["mza-manana"],
-            horario: "9:00 a 13:00",
-            lugar: "BACT 3",
-            tipo: "clase"
-          },
-          {
-            dia: 5,
-            titulo: "Física",
-            modulo: "fisica",
-            sedes: ["mza-manana"],
-            horario: "10:30 a 12:30",
-            lugar: "BACT 3",
-            tipo: "clase"
-          },
-          {
-            dia: 6,
-            titulo: "Comprensión de textos",
-            modulo: "comprension",
-            sedes: ["todas"],
-            horario: "9:00 a 11:00",
-            lugar: "Virtual (Moodle)",
-            tipo: "virtual",
-            detalle: "Clase sincrónica virtual. Ingresá desde el aula de Comprensión de textos en Moodle."
-          },
-          {
-            dia: 9,
-            titulo: "Matemática (Parcial)",
-            modulo: "matematica",
-            sedes: ["mza-manana"],
-            horario: "8:30 a 13:00",
-            lugar: "BACT 3",
-            tipo: "examen",
-            detalle: "Parcial de Matemática. Recordá llegar 15 minutos antes con DNI y materiales permitidos."
-          },
-          {
-            dia: 11,
-            titulo: "Química",
-            modulo: "quimica",
-            sedes: ["mza-manana"],
-            horario: "9:00 a 13:00",
-            lugar: "BACT 3",
-            tipo: "clase"
-          },
-          {
-            dia: 12,
-            titulo: "Física",
-            modulo: "fisica",
-            sedes: ["mza-manana"],
-            horario: "10:30 a 12:30",
-            lugar: "BACT 3",
-            tipo: "clase"
-          },
-          {
-            dia: 15,
-            titulo: "Ambientación",
-            modulo: "ambientacion",
-            sedes: ["mza-manana"],
-            horario: "9:00 a 12:00",
-            lugar: "Auditorio",
-            tipo: "clase"
-          },
-          {
-            dia: 16,
-            titulo: "Matemática",
-            modulo: "matematica",
-            sedes: ["mza-manana"],
-            horario: "8:30 a 13:00",
-            lugar: "BACT 3",
-            tipo: "clase"
-          },
-          {
-            dia: 18,
-            titulo: "Química",
-            modulo: "quimica",
-            sedes: ["mza-manana"],
-            horario: "9:00 a 13:00",
-            lugar: "BACT 3",
-            tipo: "clase"
-          },
-          {
-            dia: 19,
-            titulo: "Física (Actividad evaluativa)",
-            modulo: "fisica",
-            sedes: ["mza-manana"],
-            horario: "10:30 a 12:30",
-            lugar: "BACT 3",
-            tipo: "examen",
-            detalle: "Actividad evaluativa presencial durante el horario de cursado."
-          },
-          {
-            dia: 20,
-            titulo: "Comprensión de textos",
-            modulo: "comprension",
-            sedes: ["todas"],
-            horario: "9:00 a 11:00",
-            lugar: "Virtual (Moodle)",
-            tipo: "virtual",
-            detalle: "Clase sincrónica virtual. Ingresá desde el aula de Comprensión de textos en Moodle."
-          },
-          {
-            dia: 24,
-            titulo: "Feriado: Día de la Memoria",
-            modulo: "general",
-            sedes: ["todas"],
-            horario: "Todo el día",
-            lugar: "Sin actividades",
-            tipo: "feriado"
-          },
-          {
-            dia: 26,
-            titulo: "Viernes Santo",
-            modulo: "general",
-            sedes: ["todas"],
-            horario: "Todo el día",
-            lugar: "Sin actividades",
-            tipo: "feriado"
-          }
-          /* --- EJEMPLO PARA AGREGAR BIOLOGÍA U OTRA SEDE (descomentar y completar) ---
-          ,{
-            dia: 10,
-            titulo: "Biología",
-            modulo: "biologia",
-            sedes: ["mza-tarde"],
-            horario: "15:00 a 18:00",
-            lugar: "Aula 4",
-            tipo: "clase",
-            detalle: "Primera clase de Biología — Turno Tarde."
-          }
-          */
-        ],
-        claves: [
-          "Martes 9 · Matemática — Parcial (8:30 a 13:00, BACT 3 · MZA Turno Mañana)",
-          "Viernes 19 · Física — Actividad evaluativa (10:30 a 12:30, BACT 3 · MZA Turno Mañana)"
-        ],
-        recordatorios: [
-          "Usá los botones de Sede y Módulo arriba para ver solo las actividades que te corresponden.",
-          "Las clases de Comprensión de textos (sábados 9:00 a 11:00) son virtuales por Moodle.",
-          "Aulas habituales MZA Turno Mañana: BACT 3 (cursado) y Auditorio (Ambientación)."
-        ]
-      },
-      {
-        id: "abril",
-        nombre: "Abril",
-        anio: 2027,
-        mesIndex: 3,
-        dias: 30,
-        eventos: [
-          {
-            dia: 2,
-            titulo: "Feriado: Malvinas",
-            modulo: "general",
-            sedes: ["todas"],
-            horario: "Todo el día",
-            lugar: "Sin actividades",
-            tipo: "feriado"
-          }
-        ],
-        claves: [
-          "Próximamente se publicarán los exámenes y fechas clave de abril."
-        ],
-        recordatorios: [
-          "Consultá Moodle ante cambios de aula o horarios de consulta."
-        ]
-      },
-      {
-        id: "mayo",
-        nombre: "Mayo",
-        anio: 2027,
-        mesIndex: 4,
-        dias: 31,
-        eventos: [
-          {
-            dia: 1,
-            titulo: "Feriado: Día del Trabajador",
-            modulo: "general",
-            sedes: ["todas"],
-            horario: "Todo el día",
-            lugar: "Sin actividades",
-            tipo: "feriado"
-          },
-          {
-            dia: 25,
-            titulo: "Feriado: Revolución de Mayo",
-            modulo: "general",
-            sedes: ["todas"],
-            horario: "Todo el día",
-            lugar: "Sin actividades",
-            tipo: "feriado"
-          }
-        ],
-        claves: [
-          "Próximamente se publicarán los exámenes y fechas clave de mayo."
-        ],
-        recordatorios: [
-          "Consultá Moodle ante cambios de aula o horarios de consulta."
-        ]
-      },
-      {
-        id: "junio",
-        nombre: "Junio",
-        anio: 2027,
-        mesIndex: 5,
-        dias: 30,
-        eventos: [
-          {
-            dia: 20,
-            titulo: "Feriado: Paso a la Inmortalidad del Gral. Belgrano",
-            modulo: "general",
-            sedes: ["todas"],
-            horario: "Todo el día",
-            lugar: "Sin actividades",
-            tipo: "feriado"
-          }
-        ],
-        claves: [
-          "Próximamente se publicarán los exámenes y fechas clave de junio."
-        ],
-        recordatorios: [
-          "Consultá Moodle ante cambios de aula o horarios de consulta."
-        ]
-      },
-      {
-        id: "julio",
-        nombre: "Julio",
-        anio: 2027,
-        mesIndex: 6,
-        dias: 31,
-        eventos: [
-          {
-            dia: 9,
-            titulo: "Feriado: Día de la Independencia",
-            modulo: "general",
-            sedes: ["todas"],
-            horario: "Todo el día",
-            lugar: "Sin actividades",
-            tipo: "feriado"
-          }
-        ],
-        claves: [
-          "Próximamente se publicarán los exámenes y fechas clave de julio."
-        ],
-        recordatorios: [
-          "Consultá Moodle ante cambios de aula o horarios de consulta."
-        ]
-      }
+    const URL_HITOS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSWNEkAQ2NhT-vFiGr3y56_fjMYa3bh-BXH5blp-9Ei38Qjr3RwQyoyi-qUJScRS2ocY-pABNR-QpH1/pub?gid=0&single=true&output=csv";
+    const URL_HORARIO_BASE_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSWNEkAQ2NhT-vFiGr3y56_fjMYa3bh-BXH5blp-9Ei38Qjr3RwQyoyi-qUJScRS2ocY-pABNR-QpH1/pub?gid=1950791857&single=true&output=csv";
+
+    const ANIO_POR_DEFECTO = 2027;
+    const MESES_BASE = [
+      { anio: 2027, mes: 2 }, // Marzo
+      { anio: 2027, mes: 3 }, // Abril
+      { anio: 2027, mes: 4 }, // Mayo
+      { anio: 2027, mes: 5 }, // Junio
+      { anio: 2027, mes: 6 }  // Julio
     ];
 
     /* =========================================================================
-       LÓGICA DE INTERFAZ Y RENDERIZADO (NO NECESITA EDICIÓN DOCENTE)
+       CATÁLOGOS DE NOMBRES VISIBLES
        ========================================================================= */
-    const NOMBRES_DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
-    const NOMBRES_DIAS_CORTOS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+    const NOMBRES_MESES = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
 
-    const ETIQUETAS_TIPO = {
-      clase: "Clase presencial",
-      virtual: "Clase virtual",
-      entrega: "Entrega Moodle",
-      examen: "★ Examen / Evaluación",
-      feriado: "Feriado"
-    };
+    const DIAS_SEMANA_CORTOS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+    const DIAS_SEMANA_LARGOS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 
-    const ETIQUETAS_MODULO = {
-      ambientacion: "Ambientación",
-      biologia: "Biología",
-      comprension: "Comprensión de textos",
-      fisica: "Física",
-      matematica: "Matemática",
-      quimica: "Química",
-      general: "General"
-    };
+    const TODAS_LAS_SEDES = [
+      "mza-manana", "mza-tarde", "san-martin", "alvear", "malargue", "valle-de-uco"
+    ];
 
     const ETIQUETAS_SEDE = {
       "todas": "Todas las sedes",
@@ -1625,391 +1385,925 @@
       "valle-de-uco": "Valle de Uco"
     };
 
-    const ETIQUETAS_SEDE_CORTAS = {
+    const ETIQUETAS_SEDE_CORTA = {
+      "todas": "Todas",
       "mza-manana": "MZA TM",
       "mza-tarde": "MZA TT",
-      "san-martin": "S. Martín",
+      "san-martin": "San Martín",
       "alvear": "Alvear",
       "malargue": "Malargüe",
-      "valle-de-uco": "V. de Uco"
+      "valle-de-uco": "Valle de Uco"
     };
 
-    const DETALLE_POR_DEFECTO = {
-      clase: "Cursado presencial regular. Consultá el aula de Moodle por material previo o guías.",
-      virtual: "Clase sincrónica virtual. Ingresá a través del enlace publicado en Moodle.",
-      entrega: "Entrega obligatoria por plataforma Moodle. Verificá el horario límite de cierre.",
-      examen: "Instancia evaluativa. Te recomendamos iniciar el repaso con anticipación.",
-      feriado: "Feriado nacional. No hay actividades académicas presenciales ni virtuales."
+    const ETIQUETAS_MODULO = {
+      "ambientacion": "Ambientación",
+      "biologia": "Biología",
+      "comprension": "Comprensión de textos",
+      "fisica": "Física",
+      "matematica": "Matemática",
+      "quimica": "Química",
+      "general": "General / Institucional"
     };
 
-    // Íconos SVG inline livianos
-    const ICONOS_TIPO = {
-      virtual: '<svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
-      entrega: '<svg class="icono-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
-      examen: '<svg class="icono-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>'
+    const ETIQUETAS_TIPO = {
+      "clase": "Clase presencial",
+      "virtual": "Virtual",
+      "entrega": "Entrega Moodle",
+      "examen": "Examen",
+      "feriado": "Feriado"
     };
 
-    let indiceMesActivo = 0;
-    let filtroSede = "todas";
-    let filtroModulo = "todos";
-    let filtroTipo = "todos";
-    let vistaActiva = window.innerWidth < 768 ? "lista" : "calendario";
+    const ORDEN_TIPOS = {
+      "feriado": 0,
+      "examen": 1,
+      "entrega": 2,
+      "virtual": 3,
+      "clase": 4
+    };
 
-    // Referencias DOM
-    const contenedorPestanas = document.getElementById("contenedorPestanas");
-    const btnAnterior = document.getElementById("btnAnterior");
-    const btnSiguiente = document.getElementById("btnSiguiente");
-    const btnVistaCalendario = document.getElementById("btnVistaCalendario");
-    const btnVistaLista = document.getElementById("btnVistaLista");
-    const tituloMes = document.getElementById("tituloMes");
-    const badgeExamenesMes = document.getElementById("badgeExamenesMes");
-    const vistaCalendario = document.getElementById("vistaCalendario");
-    const vistaLista = document.getElementById("vistaLista");
-    const grillaDias = document.getElementById("grillaDias");
-    const tituloClaves = document.getElementById("tituloClaves");
-    const listaClaves = document.getElementById("listaClaves");
-    const listaRecordatorios = document.getElementById("listaRecordatorios");
-    const barraEstadoFiltros = document.getElementById("barraEstadoFiltros");
-    const textoEstadoFiltros = document.getElementById("textoEstadoFiltros");
-    const btnLimpiarFiltros = document.getElementById("btnLimpiarFiltros");
+    /* =========================================================================
+       ESTADO GLOBAL DE LA APLICACIÓN
+       ========================================================================= */
+    const estado = {
+      mesesDisponibles: [...MESES_BASE],
+      indiceMes: 0,
+      vista: window.innerWidth < 680 ? "lista" : "calendario",
+      sede: "todas",
+      modulo: "todos",
+      tipo: "todos",
+      eventos: []
+    };
 
-    // Modal evento
-    const modalFondo = document.getElementById("modalFondo");
-    const modalCabecera = document.getElementById("modalCabecera");
-    const modalTitulo = document.getElementById("modalTitulo");
-    const modalTipoBadge = document.getElementById("modalTipoBadge");
-    const modalModulo = document.getElementById("modalModulo");
-    const modalSedes = document.getElementById("modalSedes");
-    const modalFecha = document.getElementById("modalFecha");
-    const modalHorario = document.getElementById("modalHorario");
-    const modalLugar = document.getElementById("modalLugar");
-    const modalNota = document.getElementById("modalNota");
-    const btnCerrarModal = document.getElementById("btnCerrarModal");
-    const btnEntendido = document.getElementById("btnEntendido");
-
-    // Modal ayuda
-    const modalAyuda = document.getElementById("modalAyuda");
-    const btnAbrirAyuda = document.getElementById("btnAbrirAyuda");
-    const btnCerrarAyuda = document.getElementById("btnCerrarAyuda");
-    const btnCerrarAyudaOk = document.getElementById("btnCerrarAyudaOk");
-
-    function obtenerInicioSemana(mes) {
-      const jsDay = new Date(mes.anio, mes.mesIndex, 1).getDay(); // 0=Dom, 1=Lun...
-      return (jsDay + 6) % 7;
+    /* =========================================================================
+       UTILIDADES DE TEXTO, FECHAS Y PARSER CSV (RFC 4180)
+       ========================================================================= */
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    function obtenerDiaSemana(mes, dia) {
-      return (obtenerInicioSemana(mes) + (dia - 1)) % 7;
+    function normalizarTexto(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim()
+        .toLowerCase();
     }
 
-    function formatearSedesEvento(sedes, cortas) {
-      if (!sedes || sedes.length === 0 || sedes.includes("todas")) {
-        return cortas ? "" : ETIQUETAS_SEDE["todas"];
+    function parseCSV(texto) {
+      const limpio = String(texto || "").replace(/^\uFEFF/, "");
+      const filas = [];
+      let filaActual = [];
+      let campoActual = "";
+      let enComillas = false;
+
+      for (let i = 0; i < limpio.length; i++) {
+        const c = limpio[i];
+        const sig = limpio[i + 1];
+
+        if (enComillas) {
+          if (c === '"' && sig === '"') {
+            campoActual += '"';
+            i++;
+          } else if (c === '"') {
+            enComillas = false;
+          } else {
+            campoActual += c;
+          }
+        } else {
+          if (c === '"') {
+            enComillas = true;
+          } else if (c === ",") {
+            filaActual.push(campoActual.trim());
+            campoActual = "";
+          } else if (c === "\r" && sig === "\n") {
+            filaActual.push(campoActual.trim());
+            filas.push(filaActual);
+            filaActual = [];
+            campoActual = "";
+            i++;
+          } else if (c === "\n" || c === "\r") {
+            filaActual.push(campoActual.trim());
+            filas.push(filaActual);
+            filaActual = [];
+            campoActual = "";
+          } else {
+            campoActual += c;
+          }
+        }
       }
-      const mapa = cortas ? ETIQUETAS_SEDE_CORTAS : ETIQUETAS_SEDE;
-      return sedes.map(s => mapa[s] || s).join(" · ");
+
+      if (campoActual.length > 0 || filaActual.length > 0) {
+        filaActual.push(campoActual.trim());
+        filas.push(filaActual);
+      }
+
+      return filas.filter(f => f.some(celda => celda !== ""));
     }
 
-    function coincideConFiltros(ev) {
-      // Filtro por Sede (si el evento no define sedes o tiene "todas", se muestra en todas las sedes)
-      const sedesEv = ev.sedes && ev.sedes.length ? ev.sedes : ["todas"];
-      const okSede = filtroSede === "todas" || sedesEv.includes("todas") || sedesEv.includes(filtroSede);
+    function csvAObjetos(texto) {
+      const filas = parseCSV(texto);
+      if (filas.length < 2) return [];
+      const encabezados = filas[0].map(h => normalizarTexto(h).replace(/\s+/g, "_"));
 
-      // Filtro por Módulo
-      const okModulo = filtroModulo === "todos" || ev.modulo === filtroModulo;
-
-      // Filtro por Tipo
-      const okTipo = filtroTipo === "todos" || ev.tipo === filtroTipo;
-
-      return okSede && okModulo && okTipo;
-    }
-
-    function obtenerEventosFiltrados(mes) {
-      return mes.eventos.filter(coincideConFiltros);
-    }
-
-    function renderizarPestanas() {
-      contenedorPestanas.innerHTML = "";
-      DATOS_CRONOGRAMA.forEach((mes, idx) => {
-        const tieneExamen = obtenerEventosFiltrados(mes).some(ev => ev.tipo === "examen");
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-mes" + (idx === indiceMesActivo ? " activo" : "");
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", idx === indiceMesActivo ? "true" : "false");
-        btn.innerHTML = `<span>${mes.nombre}</span>${tieneExamen ? '<span class="punto-examen" title="Mes con exámenes"></span>' : ""}`;
-        btn.addEventListener("click", () => {
-          indiceMesActivo = idx;
-          renderizarTodo();
+      return filas.slice(1).map(valores => {
+        const obj = {};
+        encabezados.forEach((clave, idx) => {
+          if (clave) obj[clave] = (valores[idx] || "").trim();
         });
-        contenedorPestanas.appendChild(btn);
+        return obj;
+      });
+    }
+
+    function obtenerCampo(obj, candidatos) {
+      for (const c of candidatos) {
+        if (obj[c] !== undefined && obj[c] !== "") return obj[c];
+      }
+      const claves = Object.keys(obj);
+      for (const c of candidatos) {
+        const match = claves.find(k => k.includes(c) && obj[k] !== "");
+        if (match) return obj[match];
+      }
+      return "";
+    }
+
+    function normalizarModulo(valor) {
+      const n = normalizarTexto(valor);
+      if (!n) return "general";
+      if (n.includes("ambien")) return "ambientacion";
+      if (n.includes("bio")) return "biologia";
+      if (n.includes("compren") || n.includes("texto") || n.includes("lect")) return "comprension";
+      if (n.includes("fis")) return "fisica";
+      if (n.includes("mat")) return "matematica";
+      if (n.includes("quim")) return "quimica";
+      return "general";
+    }
+
+    function normalizarSedes(valor) {
+      const n = normalizarTexto(valor);
+      if (!n || n === "todas" || n === "todos" || n === "general") return ["todas"];
+
+      const partes = n.split(/[,;/|]+/).map(p => p.trim()).filter(Boolean);
+      const resultado = new Set();
+
+      partes.forEach(p => {
+        if (p === "todas" || p === "todos") {
+          resultado.add("todas");
+        } else if (p.includes("manana") || p === "mza tm" || p === "tm") {
+          resultado.add("mza-manana");
+        } else if (p.includes("tarde") || p === "mza tt" || p === "tt") {
+          resultado.add("mza-tarde");
+        } else if (p.includes("martin")) {
+          resultado.add("san-martin");
+        } else if (p.includes("alvear")) {
+          resultado.add("alvear");
+        } else if (p.includes("malarg")) {
+          resultado.add("malargue");
+        } else if (p.includes("uco") || p.includes("valle")) {
+          resultado.add("valle-de-uco");
+        } else if (p.includes("mendoza") || p === "mza" || p === "central") {
+          resultado.add("mza-manana");
+          resultado.add("mza-tarde");
+        }
       });
 
-      btnAnterior.disabled = indiceMesActivo === 0;
-      btnSiguiente.disabled = indiceMesActivo === DATOS_CRONOGRAMA.length - 1;
+      if (resultado.size === 0 || resultado.has("todas") || resultado.size === TODAS_LAS_SEDES.length) {
+        return ["todas"];
+      }
+      return Array.from(resultado);
     }
 
-    function actualizarBotonesVista() {
-      btnVistaCalendario.classList.toggle("activo", vistaActiva === "calendario");
-      btnVistaLista.classList.toggle("activo", vistaActiva === "lista");
-      vistaCalendario.classList.toggle("oculto", vistaActiva !== "calendario");
-      vistaLista.classList.toggle("oculto", vistaActiva !== "lista");
+    function normalizarTipo(valor, aulaFallback = "") {
+      const n = normalizarTexto(valor);
+      if (n.includes("exam") || n.includes("parcial") || n.includes("recup") || n.includes("eval") || n.includes("global")) {
+        return "examen";
+      }
+      if (n.includes("entreg") || n.includes("moodle") || n.includes("tarea") || n.includes("cuestion") || n === "tp") {
+        return "entrega";
+      }
+      if (n.includes("virt") || n.includes("zoom") || n.includes("meet") || n.includes("sincron")) {
+        return "virtual";
+      }
+      if (n.includes("feri") || n.includes("asuet") || n.includes("no labor")) {
+        return "feriado";
+      }
+      if (n.includes("clas") || n.includes("presenc") || n.includes("lab") || n.includes("taller")) {
+        return "clase";
+      }
+      if (!n && normalizarTexto(aulaFallback).includes("virtual")) {
+        return "virtual";
+      }
+      return "clase";
     }
 
-    function actualizarEstadoFiltros(mes, cantFiltrados) {
-      const hayFiltros = filtroSede !== "todas" || filtroModulo !== "todos" || filtroTipo !== "todos";
-      barraEstadoFiltros.classList.toggle("oculto", !hayFiltros);
+    function normalizarAccion(valor, tipo) {
+      const n = normalizarTexto(valor);
+      if (n.includes("susp") || n.includes("cancel") || n.includes("elim") || n.includes("sin clase")) {
+        return "suspender";
+      }
+      if (n.includes("reemp") || n.includes("camb") || n.includes("modif") || n.includes("pisar")) {
+        return "reemplazar";
+      }
+      if (n.includes("agreg") || n.includes("sumar") || n.includes("nuevo")) {
+        return "agregar";
+      }
+      // Si la columna Acción quedó vacía en un examen, reemplaza la clase base del mismo módulo/sede ese día
+      if (tipo === "examen") return "reemplazar";
+      return "agregar";
+    }
 
-      if (hayFiltros) {
-        const partes = [];
-        if (filtroSede !== "todas") partes.push(`Sede: <strong>${ETIQUETAS_SEDE[filtroSede]}</strong>`);
-        if (filtroModulo !== "todos") partes.push(`Módulo: <strong>${ETIQUETAS_MODULO[filtroModulo]}</strong>`);
-        if (filtroTipo !== "todos") partes.push(`Tipo: <strong>${ETIQUETAS_TIPO[filtroTipo]}</strong>`);
-        const textoCant = cantFiltrados === 1 ? "1 actividad" : `${cantFiltrados} actividades`;
-        textoEstadoFiltros.innerHTML = `Mostrando ${textoCant} en ${mes.nombre} (${partes.join(" · ")})`;
+    function parseMesNumero(valor) {
+      const n = normalizarTexto(valor);
+      if (!n) return -1;
+      const num = parseInt(n, 10);
+      if (!isNaN(num) && num >= 1 && num <= 12) return num - 1;
+
+      const mapa = [
+        ["ene", 0], ["feb", 1], ["mar", 2], ["abr", 3], ["may", 4], ["jun", 5],
+        ["jul", 6], ["ago", 7], ["sep", 8], ["set", 8], ["oct", 9], ["nov", 10], ["dic", 11]
+      ];
+      for (const [prefijo, indice] of mapa) {
+        if (n.startsWith(prefijo)) return indice;
+      }
+      return -1;
+    }
+
+    function parseDiasSemana(valor) {
+      const n = normalizarTexto(valor);
+      if (!n) return [];
+      const partes = n.split(/[,;/|y]+/).map(p => p.trim()).filter(Boolean);
+      const dias = new Set();
+
+      partes.forEach(p => {
+        if (p.startsWith("dom")) dias.add(0);
+        else if (p.startsWith("lun")) dias.add(1);
+        else if (p.startsWith("mar")) dias.add(2);
+        else if (p.startsWith("mie")) dias.add(3);
+        else if (p.startsWith("jue")) dias.add(4);
+        else if (p.startsWith("vie")) dias.add(5);
+        else if (p.startsWith("sab")) dias.add(6);
+      });
+      return Array.from(dias);
+    }
+
+    function parseFechaLocal(valor) {
+      const s = String(valor || "").trim();
+      if (!s) return null;
+
+      // ISO: YYYY-MM-DD
+      let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+      if (m) {
+        return new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+      }
+
+      // Argentino: DD/MM/YYYY o DD-MM-YY o DD/MM
+      m = s.match(/^(\d{1,2})[-/](\d{1,2})(?:[-/](\d{2,4}))?$/);
+      if (m) {
+        const dia = parseInt(m[1], 10);
+        const mes = parseInt(m[2], 10) - 1;
+        let anio = ANIO_POR_DEFECTO;
+        if (m[3]) {
+          anio = m[3].length === 2 ? 2000 + parseInt(m[3], 10) : parseInt(m[3], 10);
+        }
+        return new Date(anio, mes, dia);
+      }
+
+      return null;
+    }
+
+    function expandirSedesEfectivas(sedes) {
+      if (!sedes || sedes.length === 0 || sedes.includes("todas")) {
+        return [...TODAS_LAS_SEDES];
+      }
+      return [...sedes];
+    }
+
+    function claveFecha(anio, mes, dia) {
+      return `${anio}-${mes}-${dia}`;
+    }
+
+    /* =========================================================================
+       EXPANSIÓN DE HORARIO_BASE + FUSIÓN CON HITOS_Y_CAMBIOS
+       ========================================================================= */
+    function expandirHorarioBase(filas) {
+      const generados = [];
+
+      filas.forEach(fila => {
+        const moduloRaw = obtenerCampo(fila, ["modulo", "materia"]);
+        const tituloRaw = obtenerCampo(fila, ["titulo", "actividad", "evento"]);
+        const diasRaw = obtenerCampo(fila, ["dia_semana", "dia_de_la_semana", "dias", "dia"]);
+        const diasSemana = parseDiasSemana(diasRaw);
+
+        if (diasSemana.length === 0 || (!moduloRaw && !tituloRaw)) return;
+
+        const modulo = normalizarModulo(moduloRaw || tituloRaw);
+        const sedes = normalizarSedes(obtenerCampo(fila, ["sedes", "sede"]));
+        const horario = obtenerCampo(fila, ["horario", "hora"]);
+        const lugar = obtenerCampo(fila, ["aula", "lugar", "modalidad"]);
+        const tipo = normalizarTipo(obtenerCampo(fila, ["tipo"]), lugar);
+        const detalle = obtenerCampo(fila, ["detalle", "observaciones", "notas"]);
+        const freqRaw = normalizarTexto(obtenerCampo(fila, ["frecuencia"]));
+        const pasoDias = (freqRaw.includes("quinc") || freqRaw.includes("15") || freqRaw.includes("cada 2")) ? 14 : 7;
+
+        const desde = parseFechaLocal(obtenerCampo(fila, ["desde", "inicio", "fecha_inicio"])) || new Date(ANIO_POR_DEFECTO, 2, 1);
+        const hasta = parseFechaLocal(obtenerCampo(fila, ["hasta", "fin", "fecha_fin"])) || new Date(ANIO_POR_DEFECTO, 6, 31);
+
+        const titulo = tituloRaw || ETIQUETAS_MODULO[modulo] || moduloRaw;
+
+        diasSemana.forEach(diaObj => {
+          const cursor = new Date(desde.getFullYear(), desde.getMonth(), desde.getDate());
+          while (cursor.getDay() !== diaObj) {
+            cursor.setDate(cursor.getDate() + 1);
+          }
+
+          let seguridad = 0;
+          while (cursor <= hasta && seguridad < 200) {
+            generados.push({
+              anio: cursor.getFullYear(),
+              mes: cursor.getMonth(),
+              dia: cursor.getDate(),
+              titulo,
+              modulo,
+              sedes,
+              horario,
+              lugar,
+              tipo,
+              detalle,
+              origen: "Horario base"
+            });
+            cursor.setDate(cursor.getDate() + pasoDias);
+            seguridad++;
+          }
+        });
+      });
+
+      return generados;
+    }
+
+    function parseHitos(filas) {
+      const hitos = [];
+
+      filas.forEach(fila => {
+        const mesRaw = obtenerCampo(fila, ["mes"]);
+        const diaRaw = obtenerCampo(fila, ["dia"]);
+        const fechaRaw = obtenerCampo(fila, ["fecha"]);
+        const tituloRaw = obtenerCampo(fila, ["titulo", "actividad", "evento"]);
+        const moduloRaw = obtenerCampo(fila, ["modulo", "materia"]);
+
+        let anio = ANIO_POR_DEFECTO;
+        let mes = parseMesNumero(mesRaw);
+        let dia = parseInt(diaRaw, 10);
+
+        if (mes < 0 || isNaN(dia)) {
+          const fechaObj = parseFechaLocal(fechaRaw || diaRaw);
+          if (fechaObj) {
+            anio = fechaObj.getFullYear();
+            mes = fechaObj.getMonth();
+            dia = fechaObj.getDate();
+          }
+        }
+
+        if (mes < 0 || isNaN(dia) || dia < 1 || dia > 31) return;
+        if (!tituloRaw && !moduloRaw) return;
+
+        const modulo = normalizarModulo(moduloRaw || tituloRaw);
+        const sedes = normalizarSedes(obtenerCampo(fila, ["sedes", "sede"]));
+        const horario = obtenerCampo(fila, ["horario", "hora"]);
+        const lugar = obtenerCampo(fila, ["aula", "lugar", "modalidad"]);
+        const tipo = normalizarTipo(obtenerCampo(fila, ["tipo"]), lugar);
+        const accion = normalizarAccion(obtenerCampo(fila, ["accion"]), tipo);
+        const detalle = obtenerCampo(fila, ["detalle", "observaciones", "notas"]);
+        const titulo = tituloRaw || ETIQUETAS_MODULO[modulo] || "Actividad";
+
+        hitos.push({
+          anio,
+          mes,
+          dia,
+          titulo,
+          modulo,
+          sedes,
+          horario,
+          lugar,
+          tipo,
+          accion,
+          detalle,
+          origen: "Hito / Cambio"
+        });
+      });
+
+      return hitos;
+    }
+
+    function combinarEventos(eventosBase, hitos) {
+      const hitosPorFecha = new Map();
+      hitos.forEach(h => {
+        const k = claveFecha(h.anio, h.mes, h.dia);
+        if (!hitosPorFecha.has(k)) hitosPorFecha.set(k, []);
+        hitosPorFecha.get(k).push(h);
+      });
+
+      const resultado = [];
+
+      // 1. Filtrar/ajustar clases del horario base según feriados, suspensiones y reemplazos
+      eventosBase.forEach(base => {
+        const k = claveFecha(base.anio, base.mes, base.dia);
+        const hitosDia = hitosPorFecha.get(k) || [];
+        let sedesRestantes = expandirSedesEfectivas(base.sedes);
+
+        hitosDia.forEach(h => {
+          const esFeriado = h.tipo === "feriado";
+          const afectaBase = esFeriado ||
+            ((h.accion === "reemplazar" || h.accion === "suspender") &&
+              (h.modulo === base.modulo || h.modulo === "general"));
+
+          if (afectaBase) {
+            const sedesHito = expandirSedesEfectivas(h.sedes);
+            sedesRestantes = sedesRestantes.filter(s => !sedesHito.includes(s));
+          }
+        });
+
+        if (sedesRestantes.length > 0) {
+          resultado.push({
+            ...base,
+            sedes: sedesRestantes.length === TODAS_LAS_SEDES.length ? ["todas"] : sedesRestantes
+          });
+        }
+      });
+
+      // 2. Sumar todos los hitos visibles (todos menos los de acción "suspender")
+      hitos.forEach(h => {
+        if (h.accion !== "suspender") {
+          resultado.push(h);
+        }
+      });
+
+      // 3. Ordenar por fecha, prioridad pedagógica y título
+      resultado.sort((a, b) => {
+        if (a.anio !== b.anio) return a.anio - b.anio;
+        if (a.mes !== b.mes) return a.mes - b.mes;
+        if (a.dia !== b.dia) return a.dia - b.dia;
+        const oa = ORDEN_TIPOS[a.tipo] ?? 9;
+        const ob = ORDEN_TIPOS[b.tipo] ?? 9;
+        if (oa !== ob) return oa - ob;
+        return a.titulo.localeCompare(b.titulo, "es");
+      });
+
+      return resultado;
+    }
+
+    function actualizarMesesDisponibles(eventos) {
+      const mapa = new Map();
+      MESES_BASE.forEach(m => mapa.set(`${m.anio}-${m.mes}`, m));
+      eventos.forEach(ev => {
+        mapa.set(`${ev.anio}-${ev.mes}`, { anio: ev.anio, mes: ev.mes });
+      });
+
+      const lista = Array.from(mapa.values()).sort((a, b) => (a.anio - b.anio) || (a.mes - b.mes));
+      const mesActual = estado.mesesDisponibles[estado.indiceMes];
+      estado.mesesDisponibles = lista;
+
+      if (mesActual) {
+        const nuevoIdx = lista.findIndex(m => m.anio === mesActual.anio && m.mes === mesActual.mes);
+        estado.indiceMes = nuevoIdx >= 0 ? nuevoIdx : 0;
+      } else {
+        estado.indiceMes = 0;
       }
     }
 
-    function renderizarCalendario(mes) {
-      grillaDias.innerHTML = "";
-      const eventosFiltrados = obtenerEventosFiltrados(mes);
-      const inicioSemana = obtenerInicioSemana(mes);
+    /* =========================================================================
+       CARGA DESDE GOOGLE SHEETS
+       ========================================================================= */
+    async function cargarDesdeGoogleSheets() {
+      const badge = document.getElementById("estadoSync");
+      const texto = document.getElementById("textoEstadoSync");
+      const aviso = document.getElementById("avisoDatos");
 
-      // Celdas vacías iniciales
-      for (let i = 0; i < inicioSemana; i++) {
+      badge.className = "estado-sync";
+      texto.textContent = "Actualizando planilla...";
+      aviso.classList.add("oculto");
+
+      try {
+        const [respBase, respHitos] = await Promise.all([
+          fetch(URL_HORARIO_BASE_CSV, { cache: "no-store" }),
+          fetch(URL_HITOS_CSV, { cache: "no-store" })
+        ]);
+
+        if (!respBase.ok || !respHitos.ok) {
+          throw new Error(`HTTP ${respBase.status} / ${respHitos.status}`);
+        }
+
+        const [csvBase, csvHitos] = await Promise.all([
+          respBase.text(),
+          respHitos.text()
+        ]);
+
+        const eventosBase = expandirHorarioBase(csvAObjetos(csvBase));
+        const hitos = parseHitos(csvAObjetos(csvHitos));
+        estado.eventos = combinarEventos(eventosBase, hitos);
+
+        actualizarMesesDisponibles(estado.eventos);
+
+        badge.className = "estado-sync ok";
+        texto.textContent = `Sincronizado (${estado.eventos.length} act.)`;
+        renderTodo();
+      } catch (err) {
+        console.error("Error leyendo Google Sheets:", err);
+        badge.className = "estado-sync error";
+        texto.textContent = "Error al cargar";
+        aviso.textContent = "No se pudo leer la planilla de Google Sheets. Verificá tu conexión o que ambas pestañas sigan publicadas como CSV en la web.";
+        aviso.classList.remove("oculto");
+        renderTodo();
+      }
+    }
+
+    /* =========================================================================
+       LÓGICA DE FILTRADO
+       ========================================================================= */
+    function coincideSede(ev, sedeFiltro) {
+      if (sedeFiltro === "todas") return true;
+      return ev.sedes.includes("todas") || ev.sedes.includes(sedeFiltro);
+    }
+
+    function coincideModulo(ev, moduloFiltro) {
+      if (moduloFiltro === "todos") return true;
+      // Los feriados y avisos generales siempre se muestran para contextualizar días sin clases
+      if (ev.tipo === "feriado" || ev.modulo === "general") return true;
+      return ev.modulo === moduloFiltro;
+    }
+
+    function coincideTipo(ev, tipoFiltro) {
+      if (tipoFiltro === "todos") return true;
+      return ev.tipo === tipoFiltro;
+    }
+
+    function obtenerEventosMes(anio, mes, ignorarTipo = false) {
+      return estado.eventos.filter(ev =>
+        ev.anio === anio &&
+        ev.mes === mes &&
+        coincideSede(ev, estado.sede) &&
+        coincideModulo(ev, estado.modulo) &&
+        (ignorarTipo || coincideTipo(ev, estado.tipo))
+      );
+    }
+
+    function formatearSedesTexto(sedes, corto = false) {
+      if (!sedes || sedes.includes("todas")) {
+        return corto ? "Todas" : "Todas las sedes";
+      }
+      const mapa = corto ? ETIQUETAS_SEDE_CORTA : ETIQUETAS_SEDE;
+      return sedes.map(s => mapa[s] || s).join(", ");
+    }
+
+    /* =========================================================================
+       RENDERIZADO DE INTERFAZ
+       ========================================================================= */
+    function renderPestanas() {
+      const contenedor = document.getElementById("contenedorPestanas");
+      contenedor.innerHTML = "";
+
+      estado.mesesDisponibles.forEach((m, idx) => {
+        const tieneExamen = obtenerEventosMes(m.anio, m.mes, true).some(ev => ev.tipo === "examen");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-mes" + (idx === estado.indiceMes ? " activo" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", idx === estado.indiceMes ? "true" : "false");
+        btn.innerHTML = `${NOMBRES_MESES[m.mes]}${tieneExamen ? '<span class="punto-examen" title="Mes con exámenes"></span>' : ""}`;
+        btn.addEventListener("click", () => {
+          estado.indiceMes = idx;
+          renderTodo();
+        });
+        contenedor.appendChild(btn);
+      });
+
+      document.getElementById("btnAnterior").disabled = estado.indiceMes <= 0;
+      document.getElementById("btnSiguiente").disabled = estado.indiceMes >= estado.mesesDisponibles.length - 1;
+    }
+
+    function renderEstadoFiltros(cantVisibles) {
+      const barra = document.getElementById("barraEstadoFiltros");
+      const texto = document.getElementById("textoEstadoFiltros");
+      const activos = [];
+
+      if (estado.sede !== "todas") activos.push(`Sede: ${ETIQUETAS_SEDE[estado.sede]}`);
+      if (estado.modulo !== "todos") activos.push(`Módulo: ${ETIQUETAS_MODULO[estado.modulo]}`);
+      if (estado.tipo !== "todos") activos.push(`Tipo: ${ETIQUETAS_TIPO[estado.tipo]}`);
+
+      if (activos.length === 0) {
+        barra.classList.add("oculto");
+      } else {
+        barra.classList.remove("oculto");
+        texto.textContent = `Filtros activos (${activos.join(" · ")}) — ${cantVisibles} actividad${cantVisibles === 1 ? "" : "es"} en este mes`;
+      }
+    }
+
+    function renderCalendario(anio, mes, eventosMes) {
+      const grilla = document.getElementById("grillaDias");
+      grilla.innerHTML = "";
+
+      const primerDia = new Date(anio, mes, 1);
+      const offsetLunes = (primerDia.getDay() + 6) % 7;
+      const totalDias = new Date(anio, mes + 1, 0).getDate();
+
+      const porDia = new Map();
+      eventosMes.forEach(ev => {
+        if (!porDia.has(ev.dia)) porDia.set(ev.dia, []);
+        porDia.get(ev.dia).push(ev);
+      });
+
+      for (let i = 0; i < offsetLunes; i++) {
         const vacia = document.createElement("div");
         vacia.className = "celda-dia vacia";
-        grillaDias.appendChild(vacia);
+        grilla.appendChild(vacia);
       }
 
-      // Celdas de cada día
-      for (let dia = 1; dia <= mes.dias; dia++) {
-        const diaSem = obtenerDiaSemana(mes, dia);
-        const eventosDia = eventosFiltrados.filter(ev => ev.dia === dia);
-        const tieneExamen = eventosDia.some(ev => ev.tipo === "examen");
+      for (let dia = 1; dia <= totalDias; dia++) {
+        const fecha = new Date(anio, mes, dia);
+        const diaSem = fecha.getDay();
+        const eventosDia = porDia.get(dia) || [];
+        const tieneExamen = eventosDia.some(e => e.tipo === "examen");
 
         const celda = document.createElement("div");
         celda.className = "celda-dia" +
-          (diaSem >= 5 ? " finde" : "") +
+          (diaSem === 0 || diaSem === 6 ? " finde" : "") +
           (tieneExamen ? " tiene-examen" : "");
 
         const num = document.createElement("div");
         num.className = "numero-dia";
-        num.innerHTML = `<span>${dia}</span>${tieneExamen ? '<span style="font-size:0.72rem;" title="Día de examen">★</span>' : ""}`;
+        num.innerHTML = `<span>${dia}</span>${tieneExamen ? '<span title="Día de examen">&#9733;</span>' : ""}`;
         celda.appendChild(num);
 
         eventosDia.forEach(ev => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "evento-pill tipo-" + ev.tipo;
-          const icono = ICONOS_TIPO[ev.tipo] || "";
-          const sedeCorta = filtroSede === "todas" ? formatearSedesEvento(ev.sedes, true) : "";
+          btn.className = `evento-pill tipo-${ev.tipo}`;
+
+          const prefijo = ev.tipo === "examen" ? "&#9733; " : "";
+          const mostrarSedeMini = estado.sede === "todas" && !ev.sedes.includes("todas");
+
+          const metaPartes = [];
+          if (ev.horario) metaPartes.push(`<span>${escapeHTML(ev.horario)}</span>`);
+          if (ev.lugar) metaPartes.push(`<span class="etiqueta-aula">${escapeHTML(ev.lugar)}</span>`);
+          if (mostrarSedeMini) metaPartes.push(`<span class="etiqueta-sede-mini">${escapeHTML(formatearSedesTexto(ev.sedes, true))}</span>`);
 
           btn.innerHTML = `
-            <span class="evento-titulo">${icono}<span>${ev.titulo}</span></span>
-            <span class="evento-meta">
-              <span>${ev.horario}</span>
-              <span class="etiqueta-aula">${ev.lugar}</span>
-              ${sedeCorta ? `<span class="etiqueta-sede-mini">${sedeCorta}</span>` : ""}
-            </span>
+            <span class="evento-titulo">${prefijo}${escapeHTML(ev.titulo)}</span>
+            ${metaPartes.length ? `<span class="evento-meta">${metaPartes.join("")}</span>` : ""}
           `;
-          btn.addEventListener("click", () => abrirModalEvento(mes, ev));
+          btn.addEventListener("click", () => abrirModalEvento(ev));
           celda.appendChild(btn);
         });
 
-        grillaDias.appendChild(celda);
+        grilla.appendChild(celda);
       }
 
-      // Completar última fila
-      const totalCeldas = inicioSemana + mes.dias;
-      const resto = totalCeldas % 7;
+      const resto = (offsetLunes + totalDias) % 7;
       if (resto !== 0) {
-        for (let i = 0; i < 7 - resto; i++) {
+        for (let i = resto; i < 7; i++) {
           const vacia = document.createElement("div");
           vacia.className = "celda-dia vacia";
-          grillaDias.appendChild(vacia);
+          grilla.appendChild(vacia);
         }
       }
     }
 
-    function renderizarLista(mes) {
-      vistaLista.innerHTML = "";
-      const eventosFiltrados = [...obtenerEventosFiltrados(mes)].sort((a, b) => a.dia - b.dia);
+    function renderLista(anio, mes, eventosMes) {
+      const cont = document.getElementById("vistaLista");
+      cont.innerHTML = "";
 
-      if (eventosFiltrados.length === 0) {
-        vistaLista.innerHTML = `<div class="lista-vacia">No hay actividades cargadas para la combinación de filtros seleccionada en ${mes.nombre}.</div>`;
+      if (eventosMes.length === 0) {
+        cont.innerHTML = `<div class="lista-vacia">No hay actividades cargadas para ${NOMBRES_MESES[mes]} ${anio} con los filtros seleccionados.</div>`;
         return;
       }
 
-      eventosFiltrados.forEach(ev => {
-        const diaSem = obtenerDiaSemana(mes, ev.dia);
+      eventosMes.forEach(ev => {
+        const fecha = new Date(ev.anio, ev.mes, ev.dia);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "item-lista" + (ev.tipo === "examen" ? " tipo-examen" : ev.tipo === "feriado" ? " tipo-feriado" : "");
-        const icono = ICONOS_TIPO[ev.tipo] || "";
-        const textoSede = formatearSedesEvento(ev.sedes, false);
+        btn.className = `item-lista tipo-${ev.tipo}`;
+
+        const detalles = [];
+        if (ev.horario) detalles.push(`<span><strong>Horario:</strong> ${escapeHTML(ev.horario)}</span>`);
+        if (ev.lugar) detalles.push(`<span><strong>Aula / Modalidad:</strong> ${escapeHTML(ev.lugar)}</span>`);
 
         btn.innerHTML = `
           <div class="lista-fecha">
             <div class="lista-fecha-dia">${ev.dia}</div>
-            <div class="lista-fecha-sem">${NOMBRES_DIAS_CORTOS[diaSem]}</div>
+            <div class="lista-fecha-sem">${DIAS_SEMANA_CORTOS[fecha.getDay()]}</div>
           </div>
           <div class="lista-cuerpo">
             <div class="lista-titulo">
-              ${icono}
-              <span>${ev.titulo}</span>
-              <span class="badge-tipo tipo-${ev.tipo}">${ETIQUETAS_TIPO[ev.tipo] || ev.tipo}</span>
-              <span class="badge-sede">${textoSede}</span>
+              <span>${ev.tipo === "examen" ? "&#9733; " : ""}${escapeHTML(ev.titulo)}</span>
+              <span class="badge-tipo tipo-${ev.tipo}">${ETIQUETAS_TIPO[ev.tipo]}</span>
+              <span class="badge-sede">${escapeHTML(formatearSedesTexto(ev.sedes, true))}</span>
             </div>
-            <div class="lista-detalles">
-              <span><strong>Horario:</strong> ${ev.horario}</span>
-              <span><strong>Aula / Mod.:</strong> ${ev.lugar}</span>
-            </div>
+            ${detalles.length ? `<div class="lista-detalles">${detalles.join("")}</div>` : ""}
           </div>
         `;
-        btn.addEventListener("click", () => abrirModalEvento(mes, ev));
-        vistaLista.appendChild(btn);
+        btn.addEventListener("click", () => abrirModalEvento(ev));
+        cont.appendChild(btn);
       });
     }
 
-    function renderizarPaneles(mes) {
-      tituloClaves.textContent = `★ EXÁMENES Y FECHAS CLAVE DE ${mes.nombre.toUpperCase()}`;
-      listaClaves.innerHTML = mes.claves.map(item => `<li>${item}</li>`).join("");
-      listaRecordatorios.innerHTML = mes.recordatorios.map(item => `<li>${item}</li>`).join("");
+    function renderFechasClave(anio, mes) {
+      const lista = document.getElementById("listaFechasClave");
+      const examenes = obtenerEventosMes(anio, mes, true).filter(ev => ev.tipo === "examen");
+      const badge = document.getElementById("badgeExamenesMes");
+
+      if (examenes.length > 0) {
+        badge.textContent = `${examenes.length} examen${examenes.length === 1 ? "" : "es"}`;
+        badge.classList.remove("oculto");
+      } else {
+        badge.classList.add("oculto");
+      }
+
+      lista.innerHTML = "";
+      if (examenes.length === 0) {
+        lista.innerHTML = `<li>No hay exámenes registrados en ${NOMBRES_MESES[mes]} para la sede y módulo seleccionados.</li>`;
+        return;
+      }
+
+      examenes.forEach(ev => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-clave-item";
+        const sedeTxt = ev.sedes.includes("todas") ? "" : ` (${formatearSedesTexto(ev.sedes, true)})`;
+        const horaTxt = ev.horario ? ` · ${ev.horario}` : "";
+        const aulaTxt = ev.lugar ? ` · ${ev.lugar}` : "";
+        btn.innerHTML = `<strong>${ev.dia} de ${NOMBRES_MESES[ev.mes].toLowerCase()}:</strong> ${escapeHTML(ev.titulo)}${escapeHTML(sedeTxt)}${escapeHTML(horaTxt)}${escapeHTML(aulaTxt)}`;
+        btn.addEventListener("click", () => abrirModalEvento(ev));
+        li.appendChild(btn);
+        lista.appendChild(li);
+      });
     }
 
-    function abrirModalEvento(mes, ev) {
-      const diaSem = obtenerDiaSemana(mes, ev.dia);
-      modalTitulo.textContent = ev.titulo;
-      modalCabecera.className = "modal-cabecera " + ev.tipo;
-      modalTipoBadge.innerHTML = `<span class="badge-tipo tipo-${ev.tipo}">${ETIQUETAS_TIPO[ev.tipo] || ev.tipo}</span>`;
-      modalModulo.textContent = ETIQUETAS_MODULO[ev.modulo] || "General";
-      modalSedes.textContent = formatearSedesEvento(ev.sedes, false);
-      modalFecha.textContent = `${NOMBRES_DIAS[diaSem]} ${ev.dia} de ${mes.nombre.toLowerCase()} de ${mes.anio}`;
-      modalHorario.textContent = ev.horario;
-      modalLugar.textContent = ev.lugar;
-      modalNota.textContent = ev.detalle || DETALLE_POR_DEFECTO[ev.tipo] || "Consultá el aula de Moodle por novedades.";
-      modalFondo.classList.add("abierto");
-      btnCerrarModal.focus();
+    function renderTodo() {
+      const actual = estado.mesesDisponibles[estado.indiceMes] || MESES_BASE[0];
+      const eventosMes = obtenerEventosMes(actual.anio, actual.mes, false);
+
+      document.getElementById("tituloMes").textContent = `${NOMBRES_MESES[actual.mes]} ${actual.anio}`;
+
+      renderPestanas();
+      renderEstadoFiltros(eventosMes.length);
+      renderCalendario(actual.anio, actual.mes, eventosMes);
+      renderLista(actual.anio, actual.mes, eventosMes);
+      renderFechasClave(actual.anio, actual.mes);
+
+      const esCalendario = estado.vista === "calendario";
+      document.getElementById("vistaCalendario").classList.toggle("oculto", !esCalendario);
+      document.getElementById("vistaLista").classList.toggle("oculto", esCalendario);
+      document.getElementById("btnVistaCalendario").classList.toggle("activo", esCalendario);
+      document.getElementById("btnVistaLista").classList.toggle("activo", !esCalendario);
+    }
+
+    /* =========================================================================
+       MODALES
+       ========================================================================= */
+    function abrirModalEvento(ev) {
+      const modal = document.getElementById("modalEvento");
+      const cabecera = document.getElementById("modalCabecera");
+      const titulo = document.getElementById("modalTitulo");
+      const cuerpo = document.getElementById("modalCuerpo");
+
+      const fecha = new Date(ev.anio, ev.mes, ev.dia);
+      const fechaTexto = `${DIAS_SEMANA_LARGOS[fecha.getDay()]} ${ev.dia} de ${NOMBRES_MESES[ev.mes].toLowerCase()} de ${ev.anio}`;
+
+      cabecera.className = "modal-cabecera " + (["examen", "virtual", "entrega"].includes(ev.tipo) ? ev.tipo : "");
+      titulo.textContent = (ev.tipo === "examen" ? "★ " : "") + ev.titulo;
+
+      const filas = [
+        ["Fecha", fechaTexto],
+        ["Tipo", ETIQUETAS_TIPO[ev.tipo] || ev.tipo],
+        ["Módulo", ETIQUETAS_MODULO[ev.modulo] || ev.modulo],
+        ["Sede", formatearSedesTexto(ev.sedes, false)]
+      ];
+      if (ev.horario) filas.push(["Horario", ev.horario]);
+      if (ev.lugar) filas.push(["Aula / Lugar", ev.lugar]);
+
+      cuerpo.innerHTML = filas.map(([etq, val]) => `
+        <div class="modal-fila">
+          <span class="modal-etiqueta">${escapeHTML(etq)}:</span>
+          <span>${escapeHTML(val)}</span>
+        </div>
+      `).join("") + (ev.detalle ? `<div class="modal-nota">${escapeHTML(ev.detalle)}</div>` : "");
+
+      modal.classList.add("abierto");
     }
 
     function cerrarModales() {
-      modalFondo.classList.remove("abierto");
-      modalAyuda.classList.remove("abierto");
+      document.getElementById("modalEvento").classList.remove("abierto");
+      document.getElementById("modalAyuda").classList.remove("abierto");
     }
 
-    function renderizarTodo() {
-      const mes = DATOS_CRONOGRAMA[indiceMesActivo];
-      const eventosFiltrados = obtenerEventosFiltrados(mes);
-      tituloMes.textContent = `${mes.nombre} ${mes.anio}`;
+    /* =========================================================================
+       INICIALIZACIÓN Y EVENTOS DE INTERFAZ
+       ========================================================================= */
+    function aplicarFiltrosDesdeURL() {
+      const params = new URLSearchParams(window.location.search);
+      const sedeParam = params.get("sede");
+      const modParam = params.get("modulo");
 
-      const cantExamenes = eventosFiltrados.filter(ev => ev.tipo === "examen").length;
-      if (cantExamenes > 0) {
-        badgeExamenesMes.textContent = cantExamenes === 1 ? "1 evaluación" : `${cantExamenes} evaluaciones`;
-        badgeExamenesMes.classList.remove("oculto");
-      } else {
-        badgeExamenesMes.classList.add("oculto");
+      if (sedeParam && ETIQUETAS_SEDE[sedeParam]) {
+        estado.sede = sedeParam;
+        document.querySelectorAll(".chip-sede").forEach(b => {
+          b.classList.toggle("activo", b.dataset.sede === estado.sede);
+        });
       }
-
-      renderizarPestanas();
-      actualizarBotonesVista();
-      actualizarEstadoFiltros(mes, eventosFiltrados.length);
-      renderizarCalendario(mes);
-      renderizarLista(mes);
-      renderizarPaneles(mes);
+      if (modParam && ETIQUETAS_MODULO[modParam]) {
+        estado.modulo = modParam;
+        document.querySelectorAll(".chip-modulo").forEach(b => {
+          b.classList.toggle("activo", b.dataset.modulo === estado.modulo);
+        });
+      }
     }
 
-    // Eventos de navegación
-    btnAnterior.addEventListener("click", () => {
-      if (indiceMesActivo > 0) {
-        indiceMesActivo--;
-        renderizarTodo();
-      }
-    });
-
-    btnSiguiente.addEventListener("click", () => {
-      if (indiceMesActivo < DATOS_CRONOGRAMA.length - 1) {
-        indiceMesActivo++;
-        renderizarTodo();
-      }
-    });
-
-    btnVistaCalendario.addEventListener("click", () => {
-      vistaActiva = "calendario";
-      actualizarBotonesVista();
-    });
-
-    btnVistaLista.addEventListener("click", () => {
-      vistaActiva = "lista";
-      actualizarBotonesVista();
-    });
-
-    // Filtros de Sede
-    document.querySelectorAll(".chip-sede").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".chip-sede").forEach(c => c.classList.remove("activo"));
-        chip.classList.add("activo");
-        filtroSede = chip.dataset.sede;
-        renderizarTodo();
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("btnAnterior").addEventListener("click", () => {
+        if (estado.indiceMes > 0) {
+          estado.indiceMes--;
+          renderTodo();
+        }
       });
-    });
 
-    // Filtros de Módulo
-    document.querySelectorAll(".chip-modulo").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".chip-modulo").forEach(c => c.classList.remove("activo"));
-        chip.classList.add("activo");
-        filtroModulo = chip.dataset.modulo;
-        renderizarTodo();
+      document.getElementById("btnSiguiente").addEventListener("click", () => {
+        if (estado.indiceMes < estado.mesesDisponibles.length - 1) {
+          estado.indiceMes++;
+          renderTodo();
+        }
       });
-    });
 
-    // Filtros de Tipo
-    document.querySelectorAll(".chip-tipo").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".chip-tipo").forEach(c => c.classList.remove("activo"));
-        chip.classList.add("activo");
-        filtroTipo = chip.dataset.filtro;
-        renderizarTodo();
+      document.querySelectorAll(".btn-vista").forEach(btn => {
+        btn.addEventListener("click", () => {
+          estado.vista = btn.dataset.vista;
+          renderTodo();
+        });
       });
-    });
 
-    // Limpiar todos los filtros
-    btnLimpiarFiltros.addEventListener("click", () => {
-      filtroSede = "todas";
-      filtroModulo = "todos";
-      filtroTipo = "todos";
-
-      document.querySelectorAll(".chip-sede").forEach(c => c.classList.toggle("activo", c.dataset.sede === "todas"));
-      document.querySelectorAll(".chip-modulo").forEach(c => c.classList.toggle("activo", c.dataset.modulo === "todos"));
-      document.querySelectorAll(".chip-tipo").forEach(c => c.classList.toggle("activo", c.dataset.filtro === "todos"));
-
-      renderizarTodo();
-    });
-
-    // Modales y accesibilidad
-    btnAbrirAyuda.addEventListener("click", () => {
-      modalAyuda.classList.add("abierto");
-      btnCerrarAyuda.focus();
-    });
-    btnCerrarModal.addEventListener("click", cerrarModales);
-    btnEntendido.addEventListener("click", cerrarModales);
-    btnCerrarAyuda.addEventListener("click", cerrarModales);
-    btnCerrarAyudaOk.addEventListener("click", cerrarModales);
-
-    [modalFondo, modalAyuda].forEach(overlay => {
-      overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) cerrarModales();
+      document.querySelectorAll(".chip-sede").forEach(btn => {
+        btn.addEventListener("click", () => {
+          estado.sede = btn.dataset.sede;
+          document.querySelectorAll(".chip-sede").forEach(b => b.classList.remove("activo"));
+          btn.classList.add("activo");
+          renderTodo();
+        });
       });
-    });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") cerrarModales();
-    });
+      document.querySelectorAll(".chip-modulo").forEach(btn => {
+        btn.addEventListener("click", () => {
+          estado.modulo = btn.dataset.modulo;
+          document.querySelectorAll(".chip-modulo").forEach(b => b.classList.remove("activo"));
+          btn.classList.add("activo");
+          renderTodo();
+        });
+      });
 
-    window.onload = function () {
-      renderizarTodo();
-    };
+      document.querySelectorAll(".chip-tipo").forEach(btn => {
+        btn.addEventListener("click", () => {
+          estado.tipo = btn.dataset.filtro;
+          document.querySelectorAll(".chip-tipo").forEach(b => b.classList.remove("activo"));
+          btn.classList.add("activo");
+          renderTodo();
+        });
+      });
+
+      document.getElementById("btnLimpiarFiltros").addEventListener("click", () => {
+        estado.sede = "todas";
+        estado.modulo = "todos";
+        estado.tipo = "todos";
+        document.querySelectorAll(".chip-sede").forEach(b => b.classList.toggle("activo", b.dataset.sede === "todas"));
+        document.querySelectorAll(".chip-modulo").forEach(b => b.classList.toggle("activo", b.dataset.modulo === "todos"));
+        document.querySelectorAll(".chip-tipo").forEach(b => b.classList.toggle("activo", b.dataset.filtro === "todos"));
+        renderTodo();
+      });
+
+      document.getElementById("btnRecargar").addEventListener("click", cargarDesdeGoogleSheets);
+      document.getElementById("btnAbrirAyuda").addEventListener("click", () => {
+        document.getElementById("modalAyuda").classList.add("abierto");
+      });
+      document.getElementById("btnCerrarModal").addEventListener("click", cerrarModales);
+      document.getElementById("btnCerrarModalPie").addEventListener("click", cerrarModales);
+      document.getElementById("btnCerrarAyuda").addEventListener("click", cerrarModales);
+      document.getElementById("btnCerrarAyudaPie").addEventListener("click", cerrarModales);
+
+      document.querySelectorAll(".modal-fondo").forEach(fondo => {
+        fondo.addEventListener("click", e => {
+          if (e.target === fondo) cerrarModales();
+        });
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") cerrarModales();
+      });
+
+      aplicarFiltrosDesdeURL();
+      renderTodo();
+      cargarDesdeGoogleSheets();
+    });
   </script>
 </body>
 </html>
